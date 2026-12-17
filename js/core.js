@@ -10,7 +10,7 @@
 
   /* ---------- 저장소 (로그인 없이 브라우저에 저장) ---------- */
   const KEY = "glowlab.v1";
-  const def = { profile: {}, wish: [], cart: [], recent: [], orders: [], searches: [] };
+  const def = { profile: {}, wish: [], cart: [], recent: [], orders: [], searches: [], routine: {} };
   let S;
   try {
     S = Object.assign({}, def, JSON.parse(localStorage.getItem(KEY) || "{}"));

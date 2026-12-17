@@ -202,6 +202,23 @@ details.fold .fbody{padding:10px 0 6px}
 .rating-big{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .rating-big .num{font-size:34px;font-weight:900}
 
+/* 나의 루틴 */
+.rt-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rt-step{display:flex;gap:10px;align-items:flex-start;position:relative}
+.rt-no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.rt-step .thumb{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;display:block}
+.rt-step .thumb svg{width:100%;height:100%;display:block}
+.rt-body{min-width:0;flex:1}
+.rt-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.rt-body .pname{min-height:0;display:block;margin-top:2px}
+.rt-desc{font-size:12.5px;color:var(--mute);margin-top:2px}
+.rt-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.rt-price{font-weight:700;margin-right:auto}
+.rt-note{font-size:12.5px;color:var(--mute);margin:0 0 10px}
+.rt-bar{position:sticky;bottom:72px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.rt-bar small{display:block;color:var(--mute);font-size:12px}
+.rt-bar b{font-size:18px}
+@media (min-width:900px){.rt-bar{bottom:12px}}
 /* 상품 옵션 */
 .opt-group{margin-top:14px}
 .opt-label{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}

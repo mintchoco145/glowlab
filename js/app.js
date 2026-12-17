@@ -24,6 +24,7 @@
       case "style": return V.style(q);
       case "brands": return V.brands();
       case "brand": return V.brand(b);
+      case "routine": return V.routine();
       case "my": return V.my(q);
       default: return { title: "페이지 없음", nav: "", html: '<div class="page"><div class="empty"><div class="big">🧭</div><p>찾으시는 페이지가 없어요.</p><a class="btn" href="#/">홈으로</a></div></div>' };
     }
@@ -61,6 +62,15 @@
       KB.toast(on ? "찜 목록에 담았어요 ♥" : "찜을 해제했어요");
       KB.$$(`[data-act="wish"][data-id="${id}"]`).forEach((b) => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       if (KB.parseHash().q.tab === "wish" && !on) rerender();
+    } else if (act === "rt-swap") {
+      const r = KB.S.routine || (KB.S.routine = {});
+      r[el.dataset.sub] = (r[el.dataset.sub] || 0) + 1; KB.save(); rerender();
+    } else if (act === "rt-add") {
+      KB.addCart(id, 1); updateBadge(); KB.toast("장바구니에 담았어요 🛒");
+    } else if (act === "rt-addall") {
+      const ps = KB.routineProducts(KB.buildRoutine());
+      ps.forEach((p) => KB.addCart(p.id, 1));
+      updateBadge(); KB.toast(`루틴 상품 ${ps.length}개를 장바구니에 담았어요 🛒`);
     } else if (act === "opt") {
       const p = KB.P(id), sel = KB.sel[id] || (KB.sel[id] = KB.defaultOpt(p));
       sel[el.dataset.g] = el.dataset.v;

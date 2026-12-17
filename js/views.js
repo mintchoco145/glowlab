@@ -62,7 +62,7 @@
       ["🧴", "스킨케어", "#/shop?cat=skin"], ["💄", "메이크업", "#/shop?cat=makeup"], ["💆", "헤어·두피", "#/shop?cat=hair"], ["🛁", "바디", "#/shop?cat=body"],
       ["💅", "네일", "#/shop?cat=nail"], ["🧔", "남성", "#/shop?cat=men"], ["🚗", "차량·생활", "#/shop?cat=car"], ["☀️", "선케어", "#/shop?cat=skin&sub=sun"],
       ["🌸", "향수", "#/shop?cat=frag"], ["💊", "이너뷰티", "#/shop?cat=inner"], ["✨", "주름 케어", "#/shop?concern=wrinkle"], ["🔌", "헤어 디바이스", "#/shop?cat=hair&sub=hdevice"],
-      ["🏆", "랭킹", "#/ranking"], ["📖", "매거진", "#/magazine"], ["🏷️", "브랜드", "#/brands"], ["💨", "땀냄새", "#/shop?concern=odor"],
+      ["🏆", "랭킹", "#/ranking"], ["📖", "매거진", "#/magazine"], ["🗓️", "내 루틴", "#/routine"], ["💨", "땀냄새", "#/shop?concern=odor"],
     ].map((q) => `<a href="${q[2]}"><i>${q[0]}</i>${q[1]}</a>`).join("");
     const themes = [
       ["땀냄새·체취", "데오드란트·바디워시·풋케어", "#/shop?concern=odor", "drop", 190],
@@ -372,7 +372,7 @@
     return {
       title: "뷰티 진단", nav: "diagnose",
       html: `<div class="page"><div class="title-row"><h1>✨ 나를 알아가는 뷰티 진단</h1><p>가입 없이 3가지를 진단하면 홈·랭킹·검색이 나에게 맞춰져요. 결과는 이 기기에만 저장돼요.</p></div>
-        ${KB.hasProfile() ? `<div class="me-card"><h3>내 뷰티 프로필</h3><div class="me-row">${profileChips()}</div><a class="btn sm" style="align-self:flex-start" href="#/shop?me=1">내게 맞는 상품 보기</a></div>` : ""}
+        ${KB.hasProfile() ? `<div class="me-card"><h3>내 뷰티 프로필</h3><div class="me-row">${profileChips()}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/shop?me=1">내게 맞는 상품 보기</a><a class="btn line sm" href="#/routine">🗓️ 내 루틴 짜기</a></div></div>` : `<a class="me-card" href="#/routine" style="display:block"><h3>🗓️ 나의 루틴 짜기</h3><p>진단 없이도 기본 루틴을 볼 수 있어요. 진단하면 더 정확해져요 ›</p></a>`}
         <div class="diag-grid">${cards}</div>
         <p class="disclaimer">진단 결과는 참고용이며 의학적 진단이 아니에요. 피부·두피 이상이 지속되면 전문의와 상담하세요.</p>${footer()}</div>`,
     };
@@ -420,6 +420,7 @@
         <div class="result-hero" style="background:linear-gradient(135deg,#3cc7ae,#2a8fb5)"><small>나의 피부 타입은</small><h1>${R.icon} ${KB.SKIN[pr.type]} 피부</h1><p>${R.desc}</p>${cc ? `<div class="kw">${(pr.concerns || []).map((c) => `<span>#${KB.CONCERN[c]}</span>`).join("")}</div>` : ""}</div>
         <div class="two"><div class="box"><h3>☀️ 아침 루틴</h3><ol class="steps">${R.am.map((s) => `<li>${s}</li>`).join("")}</ol></div><div class="box"><h3>🌙 저녁 루틴</h3><ol class="steps">${R.pm.map((s) => `<li>${s}</li>`).join("")}</ol></div></div>
         <div class="box"><h3>도움이 되는 성분</h3><div class="ing-list">${R.good.map((g) => `<a class="ing k" href="${KB.href("/shop", { q: g.replace(/\(.*\)/, "") })}">${g}</a>`).join("")}</div><div class="tip" style="margin-top:12px;background:var(--mint-l);color:#0f7a66">💡 ${R.tip}</div></div>
+        <a class="me-card" href="#/routine" style="display:block;margin:0 14px"><h3>🗓️ 이 결과로 루틴 짜기</h3><p>아침·저녁 단계별 상품을 골라 한 번에 담을 수 있어요 ›</p></a>
         <section class="sec">${secHead("내 피부 맞춤 추천", "", KB.href("/shop", { cat: "skin", skin: pr.type }), "전체보기")}${hrow(recs)}</section>
         ${(pr.concerns || []).length ? `<section class="sec">${secHead("내 고민 맞춤 상품", (pr.concerns || []).map((c) => KB.CONCERN[c]).join("·"))}${hrow(recommend((p) => p.cat !== "hair" && p.cat !== "makeup" && (pr.concerns || []).some((c) => p.concerns.includes(c)), 8))}</section>` : ""}${tail}</div>` };
     }
@@ -508,5 +509,6 @@
     return { title: "마이", nav: "my", html: `<div class="page"><div class="title-row"><h1>마이</h1></div><div class="chips">${tabs}</div><div style="margin-top:12px">${body}</div>${footer()}</div>` };
   }
 
+  KB.ui = { empty, footer, profileChips };
   KB.views = { home, search, shop, ranking, product, cartView, checkout, orderDone, diagHub, diagRun, resultView, magazine, article, style, brands, brand, my };
 })();
