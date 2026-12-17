@@ -38,24 +38,33 @@
     save();
     return i < 0;
   };
-  KB.addCart = (id, qty) => {
+  KB.sel = {}; // 상품 상세에서 고른 옵션 { 상품id: { 그룹: 값 } }
+  /* 장바구니 항목은 상품 + 옵션 조합(k)으로 구분해요. */
+  const keyOf = (c) => c.k || (c.k = KB.optKey(KB.P(c.id) || { id: c.id, sub: "", cat: "", price: 0 }, c.opt));
+  KB.addCart = (id, qty, opt) => {
     qty = qty || 1;
-    const it = S.cart.find((c) => c.id === id);
-    if (it) it.qty = Math.min(20, it.qty + qty); else S.cart.push({ id, qty });
+    const p = KB.P(id);
+    opt = Object.assign({}, opt || KB.defaultOpt(p)); // 화면의 선택값과 분리해서 저장
+    const k = KB.optKey(p, opt);
+    const it = S.cart.find((c) => keyOf(c) === k);
+    if (it) it.qty = Math.min(20, it.qty + qty); else S.cart.push({ id, qty, opt, k });
     save();
   };
-  KB.setQty = (id, qty) => {
-    const it = S.cart.find((c) => c.id === id);
+  KB.setQty = (k, qty) => {
+    const it = S.cart.find((c) => keyOf(c) === k);
     if (!it) return;
     it.qty = Math.max(1, Math.min(20, qty));
     save();
   };
-  KB.removeCart = (id) => { S.cart = S.cart.filter((c) => c.id !== id); save(); };
+  KB.removeCart = (k) => { S.cart = S.cart.filter((c) => keyOf(c) !== k); save(); };
   KB.cartCount = () => S.cart.reduce((a, c) => a + c.qty, 0);
-  KB.cartLines = () => S.cart.map((c) => ({ p: KB.P(c.id), qty: c.qty })).filter((l) => l.p);
+  KB.cartLines = () => S.cart.map((c) => {
+    const p = KB.P(c.id);
+    return p ? { p, qty: c.qty, k: keyOf(c), opt: KB.optText(p, c.opt), unit: KB.unitPrice(p, c.opt) } : null;
+  }).filter(Boolean);
   KB.cartTotals = (lines) => {
     lines = lines || KB.cartLines();
-    const sub = lines.reduce((a, l) => a + l.p.price * l.qty, 0);
+    const sub = lines.reduce((a, l) => a + l.unit * l.qty, 0);
     const ship = sub === 0 || sub >= KB.FREE_SHIP ? 0 : 3000;
     return { sub, ship, total: sub + ship };
   };
@@ -80,7 +89,7 @@
     const id = "GL" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + Math.floor(1000 + Math.random() * 9000);
     const order = {
       id, at: Date.now(), name: info.name, pay: info.pay,
-      items: lines.map((l) => ({ id: l.p.id, name: l.p.name, qty: l.qty, price: l.p.price })),
+      items: lines.map((l) => ({ id: l.p.id, name: l.p.name, opt: l.opt, qty: l.qty, price: l.unit })),
       sub: t.sub, ship: t.ship, total: t.total,
     };
     S.orders.unshift(order);

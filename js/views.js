@@ -263,6 +263,13 @@
     const rv = revs.map((r) => `<div class="review"><div class="who"><b>${r[2]}</b><span class="stars" aria-label="별점 ${r[1]}점">${"★".repeat(r[1])}${"☆".repeat(5 - r[1])}</span></div><p>${r[0]}</p></div>`).join("");
     const rel = KB.products.filter((x) => x.sub === p.sub && x.id !== p.id).concat(KB.products.filter((x) => x.cat === p.cat && x.sub !== p.sub)).slice(0, 8);
     const tags = [].concat(p.skin.map((s) => KB.SKIN[s] + " 피부"), p.tone.map((t) => KB.SEASON[t]), p.scalp.map((s) => KB.SCALP[s] + " 두피"));
+    const sel = (KB.sel[p.id] = KB.defaultOpt(p));
+    const optHtml = KB.optionGroups(p).map((gr) => `<div class="opt-group" role="group" aria-label="${e(gr.label)} 선택"><div class="opt-label">${e(gr.label)}</div><div class="opt-row">${gr.items.map((it) => {
+      const on = sel[gr.key] === it.v;
+      const dot = gr.swatch ? `<i class="dot" style="background:hsl(${it.h} 62% 58%)"></i>` : "";
+      const add = it.d ? ` <small>+${won(it.d)}</small>` : "";
+      return `<button type="button" class="opt-chip ${on ? "on" : ""}" aria-pressed="${on}" data-act="opt" data-id="${p.id}" data-g="${gr.key}" data-v="${e(it.v)}">${dot}${e(it.v)}${add}</button>`;
+    }).join("")}</div></div>`).join("");
     return {
       title: p.name, nav: "shop",
       html: `<div class="page pd-page"><a class="back" href="javascript:history.back()">‹ 뒤로</a>
@@ -272,8 +279,9 @@
             <a class="pd-brand" href="#/brand/${p.brand}">${e(p.brandName)} ›</a>
             <h1 class="pd-name">${e(p.name)}</h1>
             <div class="prate"><b>★</b> ${p.rating.toFixed(1)} · 리뷰 ${p.reviews.toLocaleString()}개 (샘플)</div>
-            <div class="pd-price">${p.orig ? `<span class="off">${Math.round((1 - p.price / p.orig) * 100)}%</span>` : ""}<span class="now">${won(p.price)}</span>${p.orig ? `<s>${won(p.orig)}</s>` : ""}</div>
+            <div class="pd-price">${p.orig ? `<span class="off">${Math.round((1 - p.price / p.orig) * 100)}%</span>` : ""}<span class="now" id="pdNow">${won(p.price)}</span>${p.orig ? `<s>${won(p.orig)}</s>` : ""}</div>
             <p style="margin-top:10px;color:var(--sub)">${e(p.desc)}</p>
+            ${optHtml}
             ${tags.length ? `<div class="chips" style="padding:10px 0 0;flex-wrap:wrap">${tags.map((t) => `<span class="tag gray">${e(t)}</span>`).join("")}</div>` : ""}
             ${matchBox}
             <p style="margin-top:12px;font-size:12.5px;color:var(--mute)">${p.price >= KB.FREE_SHIP ? "무료배송" : "배송비 3,000원 (3만원 이상 무료)"}</p>
@@ -303,9 +311,9 @@
     if (!lines.length) return { title: "장바구니", nav: "cart", html: `<div class="page"><div class="title-row"><h1>장바구니</h1></div>${empty("🛒", "장바구니가 비어 있어요.", '<a class="btn" href="#/shop">쇼핑하러 가기</a>')}</div>` };
     const t = KB.cartTotals(lines);
     const items = lines.map((l) => `<div class="cart-item"><a class="thumb" href="#/product/${l.p.id}" aria-label="${e(l.p.name)}">${KB.art(l.p)}</a>
-      <div class="info"><div class="pbrand" style="margin:0">${e(l.p.brandName)}</div><a href="#/product/${l.p.id}" class="pname" style="min-height:0">${e(l.p.name)}</a>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><div class="stepper"><button data-act="qty" data-id="${l.p.id}" data-d="-1" aria-label="수량 줄이기">−</button><span aria-live="polite">${l.qty}</span><button data-act="qty" data-id="${l.p.id}" data-d="1" aria-label="수량 늘리기">+</button></div><b>${won(l.p.price * l.qty)}</b></div></div>
-      <button class="rm" data-act="rm" data-id="${l.p.id}" aria-label="${e(l.p.name)} 삭제">×</button></div>`).join("");
+      <div class="info"><div class="pbrand" style="margin:0">${e(l.p.brandName)}</div><a href="#/product/${l.p.id}" class="pname" style="min-height:0">${e(l.p.name)}</a>${l.opt ? `<div class="cart-opt">${e(l.opt)}</div>` : ""}
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><div class="stepper"><button data-act="qty" data-k="${e(l.k)}" data-d="-1" aria-label="수량 줄이기">−</button><span aria-live="polite">${l.qty}</span><button data-act="qty" data-k="${e(l.k)}" data-d="1" aria-label="수량 늘리기">+</button></div><b>${won(l.unit * l.qty)}</b></div></div>
+      <button class="rm" data-act="rm" data-k="${e(l.k)}" aria-label="${e(l.p.name)} 삭제">×</button></div>`).join("");
     const rest = Math.max(0, KB.FREE_SHIP - t.sub);
     return {
       title: "장바구니", nav: "cart",
@@ -332,7 +340,7 @@
             <label class="radio"><input type="radio" name="pay" value="카드" checked> 신용/체크카드</label>
             <label class="radio"><input type="radio" name="pay" value="간편결제"> 간편결제</label>
             <label class="radio"><input type="radio" name="pay" value="무통장입금"> 무통장입금</label></div></div>
-          <div class="box"><h3>주문 상품 ${lines.length}종</h3>${lines.map((l) => `<div class="sum-row"><span>${e(l.p.name)} × ${l.qty}</span><span>${won(l.p.price * l.qty)}</span></div>`).join("")}
+          <div class="box"><h3>주문 상품 ${lines.length}종</h3>${lines.map((l) => `<div class="sum-row"><span>${e(l.p.name)}${l.opt ? ` (${e(l.opt)})` : ""} × ${l.qty}</span><span>${won(l.unit * l.qty)}</span></div>`).join("")}
             <div class="sum-row"><span>배송비</span><span>${t.ship ? won(t.ship) : "무료"}</span></div><div class="sum-row total"><span>최종 결제 금액</span><span>${won(t.total)}</span></div></div>
           <div class="pad"><label class="check"><input type="checkbox" name="agree" required> 이 사이트가 실제 결제가 이뤄지지 않는 프로토타입임을 확인했어요.</label>
             <p id="formErr" role="alert" style="color:var(--primary-d);font-size:13.5px;min-height:1.4em"></p>
@@ -346,7 +354,7 @@
     return {
       title: "주문 완료", nav: "my",
       html: `<div class="page"><div class="done"><div class="ok">✓</div><h1>모의 주문이 완료됐어요!</h1><p>주문번호 ${e(o.id)} · ${e(o.name)}님</p></div>
-        <div class="box"><h3>주문 요약</h3>${o.items.map((i) => `<div class="sum-row"><span>${e(i.name)} × ${i.qty}</span><span>${won(i.price * i.qty)}</span></div>`).join("")}<div class="sum-row"><span>배송비</span><span>${o.ship ? won(o.ship) : "무료"}</span></div><div class="sum-row total"><span>결제 금액 (모의, ${e(o.pay)})</span><span>${won(o.total)}</span></div></div>
+        <div class="box"><h3>주문 요약</h3>${o.items.map((i) => `<div class="sum-row"><span>${e(i.name)}${i.opt ? ` (${e(i.opt)})` : ""} × ${i.qty}</span><span>${won(i.price * i.qty)}</span></div>`).join("")}<div class="sum-row"><span>배송비</span><span>${o.ship ? won(o.ship) : "무료"}</span></div><div class="sum-row total"><span>결제 금액 (모의, ${e(o.pay)})</span><span>${won(o.total)}</span></div></div>
         <div class="notice">실제 결제·배송은 이뤄지지 않았어요.</div>
         <div class="pad" style="margin-top:14px;display:grid;gap:8px"><a class="btn block" href="#/">홈으로</a><a class="btn line block" href="#/my?tab=orders">주문내역 보기</a></div></div>`,
     };
@@ -490,7 +498,7 @@
       const l = KB.S.recent.map(KB.P).filter(Boolean);
       body = l.length ? grid(l) : empty("👀", "최근 본 상품이 없어요.", '<a class="btn" href="#/shop">둘러보기</a>');
     } else if (tab === "orders") {
-      body = KB.S.orders.length ? KB.S.orders.map((o) => `<div class="order"><div class="top"><span>${new Date(o.at).toLocaleDateString("ko-KR")} · ${e(o.id)}</span><span class="tag gray">모의 주문</span></div><div class="its">${o.items.map((i) => `${e(i.name)} × ${i.qty}`).join("<br>")}</div><div class="tot">${won(o.total)}</div></div>`).join("") : empty("🧾", "주문내역이 없어요.", '<a class="btn" href="#/shop">쇼핑하러 가기</a>');
+      body = KB.S.orders.length ? KB.S.orders.map((o) => `<div class="order"><div class="top"><span>${new Date(o.at).toLocaleDateString("ko-KR")} · ${e(o.id)}</span><span class="tag gray">모의 주문</span></div><div class="its">${o.items.map((i) => `${e(i.name)}${i.opt ? ` (${e(i.opt)})` : ""} × ${i.qty}`).join("<br>")}</div><div class="tot">${won(o.total)}</div></div>`).join("") : empty("🧾", "주문내역이 없어요.", '<a class="btn" href="#/shop">쇼핑하러 가기</a>');
     } else {
       const pr = KB.S.profile;
       const row = (k, ico, bg, label, val) => `<div class="pf"><div class="ico" style="background:${bg}">${ico}</div><div class="tx"><h4>${label}</h4><b>${val || "아직 진단 전이에요"}</b></div>${val ? `<a class="btn line sm" href="#/result/${k}">결과</a>` : `<a class="btn sm" href="#/diagnose/${k}">진단</a>`}</div>`;

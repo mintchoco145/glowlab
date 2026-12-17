@@ -61,15 +61,21 @@
       KB.toast(on ? "찜 목록에 담았어요 ♥" : "찜을 해제했어요");
       KB.$$(`[data-act="wish"][data-id="${id}"]`).forEach((b) => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       if (KB.parseHash().q.tab === "wish" && !on) rerender();
+    } else if (act === "opt") {
+      const p = KB.P(id), sel = KB.sel[id] || (KB.sel[id] = KB.defaultOpt(p));
+      sel[el.dataset.g] = el.dataset.v;
+      KB.$$(`[data-act="opt"][data-id="${id}"][data-g="${el.dataset.g}"]`).forEach((b) => { const on = b === el; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      const now = KB.$("#pdNow");
+      if (now) now.textContent = KB.won(KB.unitPrice(p, sel));
     } else if (act === "cart") {
-      KB.addCart(id); updateBadge(); KB.toast("장바구니에 담았어요 🛒");
+      KB.addCart(id, 1, KB.sel[id]); updateBadge(); KB.toast("장바구니에 담았어요 🛒");
     } else if (act === "buy") {
-      KB.addCart(id); KB.go("/checkout");
+      KB.addCart(id, 1, KB.sel[id]); KB.go("/checkout");
     } else if (act === "qty") {
-      const l = KB.S.cart.find((c) => c.id === id);
-      if (l) { KB.setQty(id, l.qty + Number(el.dataset.d)); rerender(); }
+      const l = KB.cartLines().find((x) => x.k === el.dataset.k);
+      if (l) { KB.setQty(l.k, l.qty + Number(el.dataset.d)); rerender(); }
     } else if (act === "rm") {
-      KB.removeCart(id); rerender();
+      KB.removeCart(el.dataset.k); rerender();
     } else if (act === "ing") {
       const box = KB.$("#ingDesc"), name = el.dataset.ing, d = KB.INGS[name];
       KB.$$(".ing").forEach((x) => x.classList.toggle("on", x === el));
