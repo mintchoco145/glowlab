@@ -1,12 +1,13 @@
 # GLOWLAB (뷰티 쇼핑 프로토타입)
 
+🔗 https://mintchoco145.github.io/glowlab/
+
 퍼스널컬러·피부·두피를 진단하면 홈·검색·랭킹이 나에게 맞춰지는 뷰티 쇼핑 웹앱입니다. 계획은 [PLAN.md](PLAN.md) 참고.
 
 ## 실행
 빌드 도구가 필요 없는 순수 HTML/CSS/JS입니다.
 
 ```powershell
-cd kbeauty-shop
 python -m http.server 8080
 ```
 
