@@ -61,7 +61,8 @@
     const quick = [
       ["🧴", "스킨케어", "#/shop?cat=skin"], ["💄", "메이크업", "#/shop?cat=makeup"], ["💆", "헤어·두피", "#/shop?cat=hair"], ["🛁", "바디", "#/shop?cat=body"],
       ["💅", "네일", "#/shop?cat=nail"], ["🧔", "남성", "#/shop?cat=men"], ["🚗", "차량·생활", "#/shop?cat=car"], ["☀️", "선케어", "#/shop?cat=skin&sub=sun"],
-      ["🏆", "랭킹", "#/ranking"], ["📖", "매거진", "#/magazine"], ["✨", "주름 케어", "#/shop?concern=wrinkle"], ["🔌", "헤어 디바이스", "#/shop?cat=hair&sub=hdevice"],
+      ["🌸", "향수", "#/shop?cat=frag"], ["💊", "이너뷰티", "#/shop?cat=inner"], ["✨", "주름 케어", "#/shop?concern=wrinkle"], ["🔌", "헤어 디바이스", "#/shop?cat=hair&sub=hdevice"],
+      ["🏆", "랭킹", "#/ranking"], ["📖", "매거진", "#/magazine"], ["🏷️", "브랜드", "#/brands"], ["💨", "땀냄새", "#/shop?concern=odor"],
     ].map((q) => `<a href="${q[2]}"><i>${q[0]}</i>${q[1]}</a>`).join("");
     const themes = [
       ["땀냄새·체취", "데오드란트·바디워시·풋케어", "#/shop?concern=odor", "drop", 190],
@@ -70,6 +71,8 @@
       ["차 안 냄새·습기", "방향제로 부족할 때", "#/shop?cat=car", "car", 205],
       ["네일·페디큐어", "매니큐어·젤·케어·도구", "#/shop?cat=nail", "nail", 335],
       ["헤어 디바이스", "드라이어·고데기·열 보호", "#/shop?cat=hair&sub=hdevice", "dryer", 270],
+      ["향수·프래그런스", "향수·미스트·캔들·룸 스프레이", "#/shop?cat=frag", "perfume", 320],
+      ["이너뷰티·건강", "콜라겐·비타민·유산균 (가상 샘플)", "#/shop?cat=inner", "pill", 45],
     ].map((t) => `<a class="acard" href="${t[2]}"><div class="cover tilebox">${KB.tileSvg(t[3], t[4])}</div><div class="tx"><h3>${t[0]}</h3><p>${t[1]}</p></div></a>`).join("");
 
     const meCard = hasP
@@ -196,6 +199,7 @@
       html: `<div class="page">
         <div class="title-row"><h1>${title}</h1></div>
         <div class="chips" aria-label="카테고리">${catChips}</div>
+        ${q.cat === "inner" ? '<div class="notice">이너뷰티 상품은 가상 샘플이며 건강기능식품이 아니에요. 실제 섭취 전에는 전문가와 상담하세요.</div>' : ""}
         ${subChips ? `<div class="chips" aria-label="소분류">${subChips}</div>` : ""}
         ${KB.hasProfile() ? `<a class="me-toggle ${meOn ? "on" : ""}" href="${KB.href("/shop", Object.assign({}, q, { me: meOn ? "" : "1" }))}">✨ 내게 맞는 상품만 보기 <span style="margin-left:auto">${meOn ? "ON" : "OFF"}</span></a>` : `<a class="me-toggle" href="#/diagnose">✨ 진단하면 '내게 맞는 상품만' 볼 수 있어요 <span style="margin-left:auto">›</span></a>`}
         <details class="fold" style="margin-top:10px" ${active.some((k) => ["skin", "tone", "scalp", "price", "concern"].includes(k)) ? "open" : ""}><summary>상세 필터 <span aria-hidden="true">▾</span></summary><div class="fbody">
@@ -276,7 +280,8 @@
             <div class="buy-bar"><button class="heart-btn ${on ? "on" : ""}" data-act="wish" data-id="${p.id}" aria-label="찜하기" aria-pressed="${on}">${heartSvg}</button><button class="btn line" data-act="cart" data-id="${p.id}">장바구니</button><button class="btn" data-act="buy" data-id="${p.id}">바로 구매</button></div>
           </div>
         </div>
-        <div class="box"><h3>사용 방법</h3><p>${e(KB.USAGE[p.sub])}</p></div>
+        ${p.cat === "inner" ? '<div class="notice">이 상품은 가상 샘플이며 건강기능식품이 아니에요. 효능을 보증하지 않고, 실제 섭취 전에는 전문가와 상담해야 해요.</div>' : ""}
+        <div class="box"><h3>${p.cat === "inner" ? "섭취 시 유의사항" : "사용 방법"}</h3><p>${e(KB.USAGE[p.sub])}</p></div>
         <div class="box"><h3>주요 성분</h3>${ing}</div>
         <div class="box"><h3>리뷰 (샘플)</h3><div class="rating-big"><div class="num">${p.rating.toFixed(1)}</div><div><div class="stars">★★★★★</div><div style="font-size:12.5px;color:var(--mute)">${p.reviews.toLocaleString()}개 리뷰</div></div></div>${rv}</div>
         <section class="sec">${secHead("함께 보면 좋은 상품")}${hrow(rel)}</section>

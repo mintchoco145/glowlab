@@ -102,6 +102,8 @@
     eyecare: "dropper", neck: "jar", deo: "stick", foot: "tube", exfol: "jar",
     polish: "polish", gelsticker: "mask", nailcare: "stick", remover: "bottle", nailtool: "tool", pedi: "polish",
     carodor: "spray", caraircare: "device", carclean: "spray", hdevice: "dryer", heatcare: "spray",
+    perfume: "perfume", bodymist: "spray", solid: "stick", homefrag: "spray", diffuser: "diffuser", carfrag: "pouch",
+    collagen: "pouch", vitamin: "pillbottle", probiotic: "pillbottle", hairnail: "pillbottle", relax: "pillbottle",
   };
   KB.art = (p) => {
     const h = p.hue, w = "#fff";
@@ -116,6 +118,10 @@
       mask: `<rect x="36" y="28" width="48" height="66" rx="6" fill="${c}"/><path d="M36 38h48" stroke="${w}" stroke-dasharray="3 3" opacity=".8"/><circle cx="60" cy="66" r="12" fill="${w}" opacity=".85"/>`,
       compact: `<circle cx="60" cy="62" r="34" fill="${c2}"/><circle cx="60" cy="62" r="26" fill="${c}"/><circle cx="60" cy="62" r="15" fill="${w}" opacity=".6"/>`,
       lip: `<rect x="46" y="66" width="28" height="30" rx="4" fill="${c2}"/><rect x="50" y="48" width="20" height="20" rx="3" fill="${w}" opacity=".9"/><path d="M50 48l4-16h12l4 16z" fill="${c}"/>`,
+      perfume: `<rect x="36" y="52" width="48" height="44" rx="11" fill="${c}"/><rect x="52" y="38" width="16" height="16" rx="3" fill="${c2}"/><rect x="45" y="26" width="30" height="14" rx="5" fill="${c2}"/><rect x="46" y="66" width="28" height="18" rx="3" fill="${w}" opacity=".85"/>`,
+      diffuser: `<g stroke="${c2}" stroke-width="3" stroke-linecap="round"><path d="M54 58L44 22M60 58V16M66 58l12-36"/></g><rect x="38" y="56" width="44" height="40" rx="11" fill="${c}"/><rect x="48" y="68" width="24" height="16" rx="3" fill="${w}" opacity=".85"/>`,
+      pouch: `<path d="M34 30h52l-3 66H37z" fill="${c}"/><rect x="34" y="22" width="52" height="11" rx="3" fill="${c2}"/><rect x="45" y="54" width="30" height="24" rx="4" fill="${w}" opacity=".85"/>`,
+      pillbottle: `<rect x="40" y="46" width="40" height="50" rx="9" fill="${c}"/><rect x="37" y="28" width="46" height="20" rx="6" fill="${c2}"/><rect x="46" y="60" width="28" height="24" rx="4" fill="${w}" opacity=".85"/>`,
       stick: `<rect x="44" y="42" width="32" height="54" rx="8" fill="${c}"/><rect x="48" y="28" width="24" height="16" rx="5" fill="${c2}"/><rect x="50" y="62" width="20" height="18" rx="3" fill="${w}" opacity=".85"/>`,
       spray: `<rect x="46" y="50" width="28" height="46" rx="8" fill="${c}"/><rect x="52" y="38" width="16" height="14" rx="3" fill="${c2}"/><rect x="48" y="28" width="26" height="10" rx="3" fill="${c2}"/><circle cx="84" cy="30" r="3" fill="${c}" opacity=".6"/><circle cx="92" cy="25" r="2" fill="${c}" opacity=".5"/><rect x="50" y="64" width="20" height="20" rx="3" fill="${w}" opacity=".85"/>`,
       device: `<rect x="40" y="26" width="40" height="70" rx="12" fill="${c}"/><circle cx="60" cy="50" r="14" fill="${w}" opacity=".85"/><circle cx="60" cy="50" r="6" fill="${c2}"/><rect x="48" y="76" width="24" height="6" rx="3" fill="${w}" opacity=".85"/>`,

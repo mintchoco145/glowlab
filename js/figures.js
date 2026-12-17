@@ -32,6 +32,8 @@
     razor: '<rect x="8" y="20" width="26" height="8" rx="3" fill="#fff"/><rect x="31" y="12" width="9" height="24" rx="2.5" fill="#fff"/><path d="M34 16h3M34 21h3M34 26h3" stroke="{c}" stroke-width="2"/>',
     car: '<path d="M7 28l4-10c.6-1.6 2-2.5 3.7-2.5h18.6c1.7 0 3.1.9 3.7 2.5L41 28v9a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-2H14v2a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#fff"/><circle cx="14" cy="30" r="2.6" fill="{c}"/><circle cx="34" cy="30" r="2.6" fill="{c}"/><path d="M13 26l2.5-6h17l2.5 6z" fill="{c}" opacity=".35"/>',
     nail: '<rect x="14" y="22" width="20" height="18" rx="5" fill="#fff"/><rect x="20" y="10" width="8" height="14" rx="3" fill="#fff"/><rect x="22" y="5" width="4" height="7" rx="2" fill="#fff"/><rect x="18" y="28" width="12" height="5" rx="2" fill="{c}" opacity=".4"/>',
+    perfume: '<rect x="11" y="20" width="26" height="22" rx="6" fill="#fff"/><rect x="19" y="12" width="10" height="10" rx="2" fill="#fff"/><rect x="16" y="5" width="16" height="8" rx="3" fill="#fff"/><rect x="17" y="27" width="14" height="9" rx="2" fill="{c}" opacity=".4"/>',
+    pill: '<g transform="rotate(-35 24 24)"><rect x="5" y="16" width="38" height="16" rx="8" fill="#fff"/><path d="M24 16h11a8 8 0 0 1 0 16H24z" fill="{c}" opacity=".35"/></g>',
     dryer: '<path d="M7 15h24a8 8 0 0 1 0 17H7z" fill="#fff"/><rect x="28" y="29" width="9" height="15" rx="3.5" fill="#fff" transform="rotate(12 32 36)"/><circle cx="19" cy="23.5" r="3.5" fill="{c}" opacity=".45"/><rect x="38" y="19" width="5" height="9" rx="2.5" fill="#fff" opacity=".7"/>',
   };
 
@@ -98,6 +100,8 @@
     "car-odor": ["g:drop", "g:car", "g:shield"],
     "nail-guide": ["g:nail", "g:palette", "g:star"],
     "hair-device": ["g:dryer", "av:0", "g:leaf"],
+    "perfume-guide": ["g:perfume", "g:leaf", "g:star"],
+    "inner-guide": ["g:pill", "g:heart", "g:sun"],
   };
   KB.cover = (a, small) => {
     const items = COVER[a.id] || ["g:star"];
@@ -152,6 +156,8 @@
     "car-causes": () => fig("차 안 냄새 5가지 원인", tiles([["drop", "습기·곰팡이", "제습제·환기"], ["sun", "에어컨 냄새", "클리너 폼"], ["bag", "음식물·쓰레기", "원인 제거·탈취"], ["heart", "땀·시트 오염", "섬유 탈취 클리너"], ["star", "열기·플라스틱", "환기·그늘 주차"]], (x, i) => tile(x[0], i + 1, x[1], x[2]))),
     "nail-types": () => fig("네일 제품 종류", tiles([["nail", "매니큐어", "컬러·탑코트"], ["star", "젤 스티커", "붙이고 경화"], ["bottle", "네일 케어", "큐티클 오일"], ["drop", "리무버", "아세톤프리"], ["razor", "도구·램프", "파일·LED"], ["heart", "페디큐어", "발톱 전용"]], (x, i) => tile(x[0], i, x[1], x[2]))),
     "device-types": () => fig("헤어 디바이스 종류", tiles([["dryer", "드라이어", "빠른 건조"], ["razor", "판형 스트레이트너", "매끈한 직모"], ["star", "웨이브 아이론", "C컬·웨이브"], ["half", "멀티 스타일러", "드라이+컬"], ["leaf", "두피 마사지기", "샴푸할 때"], ["shield", "열 보호", "에센스·스프레이"]], (x, i) => tile(x[0], i + 3, x[1], x[2]))),
+    "perfume-notes": () => fig("향의 3단계 노트", numbered([["sun", "톱 노트", "뿌린 직후 5~15분"], ["leaf", "미들 노트", "30분~몇 시간"], ["perfume", "베이스 노트", "잔향으로 남는 향"]], [60, 150, 330], "three")),
+    "inner-types": () => fig("이너뷰티 제품 종류", tiles([["pill", "콜라겐·탄력", "스틱·앰플"], ["sun", "비타민·미네랄", "기본 영양"], ["leaf", "유산균", "장 건강"], ["star", "헤어·네일", "비오틴 등"], ["heart", "수면·이완", "마그네슘 등"]], (x, i) => tile(x[0], i + 1, x[1], x[2]))),
     "men-steps": () => fig("남성 기본 루틴", numbered([["drop", "세안", "폼클렌저"], ["bottle", "보습", "올인원"], ["sun", "선케어", "아침 마무리"], ["razor", "면도 후", "진정 케어"]], [215, 190, 45, 205], "four")),
   };
 })();
