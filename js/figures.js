@@ -30,6 +30,9 @@
     video: '<rect x="7" y="14" width="23" height="20" rx="5" fill="#fff"/><path d="M32 23l10-6v14l-10-6z" fill="#fff"/>',
     bottle: '<rect x="16" y="17" width="16" height="24" rx="5" fill="#fff"/><rect x="20" y="8" width="8" height="10" rx="2" fill="#fff"/><rect x="19" y="26" width="10" height="9" rx="2" fill="{c}" opacity=".35"/>',
     razor: '<rect x="8" y="20" width="26" height="8" rx="3" fill="#fff"/><rect x="31" y="12" width="9" height="24" rx="2.5" fill="#fff"/><path d="M34 16h3M34 21h3M34 26h3" stroke="{c}" stroke-width="2"/>',
+    car: '<path d="M7 28l4-10c.6-1.6 2-2.5 3.7-2.5h18.6c1.7 0 3.1.9 3.7 2.5L41 28v9a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-2H14v2a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#fff"/><circle cx="14" cy="30" r="2.6" fill="{c}"/><circle cx="34" cy="30" r="2.6" fill="{c}"/><path d="M13 26l2.5-6h17l2.5 6z" fill="{c}" opacity=".35"/>',
+    nail: '<rect x="14" y="22" width="20" height="18" rx="5" fill="#fff"/><rect x="20" y="10" width="8" height="14" rx="3" fill="#fff"/><rect x="22" y="5" width="4" height="7" rx="2" fill="#fff"/><rect x="18" y="28" width="12" height="5" rx="2" fill="{c}" opacity=".4"/>',
+    dryer: '<path d="M7 15h24a8 8 0 0 1 0 17H7z" fill="#fff"/><rect x="28" y="29" width="9" height="15" rx="3.5" fill="#fff" transform="rotate(12 32 36)"/><circle cx="19" cy="23.5" r="3.5" fill="{c}" opacity=".45"/><rect x="38" y="19" width="5" height="9" rx="2.5" fill="#fff" opacity=".7"/>',
   };
 
   function tileInner(name, hue) {
@@ -89,6 +92,12 @@
     "skin-routine": ["g:drop", "g:bottle", "g:sun"],
     "men-guide": ["av:7", "g:razor", "av:2"],
     "scalp-guide": ["g:leaf", "g:drop", "g:snow"],
+    "odor-guide": ["g:drop", "g:leaf", "g:sun"],
+    "winter-peel": ["g:snow", "g:heart", "g:drop"],
+    "wrinkle-guide": ["g:star", "av:4", "g:bottle"],
+    "car-odor": ["g:drop", "g:car", "g:shield"],
+    "nail-guide": ["g:nail", "g:palette", "g:star"],
+    "hair-device": ["g:dryer", "av:0", "g:leaf"],
   };
   KB.cover = (a, small) => {
     const items = COVER[a.id] || ["g:star"];
@@ -137,6 +146,12 @@
     }).join("")}</div>`),
     "skin-types": () => fig("피부 타입 5가지", tiles([["sun", "건성", "당김·각질"], ["drop", "지성", "번들·모공"], ["half", "복합성", "T존 번들·볼 건조"], ["heart", "민감성", "붉어짐·따가움"], ["leaf", "중성", "균형 잡힌 상태"]], (x, i) => tile(x[0], i, x[1], x[2]))),
     "scalp-types": () => fig("두피 타입 6가지", tiles([["drop", "지성", "기름짐"], ["sun", "건성", "푸석·당김"], ["heart", "민감성", "붉어짐·가려움"], ["snow", "비듬성", "각질·가려움"], ["leaf", "모발 약화", "가늘어짐"], ["star", "중성", "안정적"]], (x, i) => tile(x[0], i + 2, x[1], x[2]))),
+    "odor-steps": () => fig("체취 관리 4단계", numbered([["drop", "씻기", "약산성 바디워시"], ["sun", "말리기", "물기 완전 제거"], ["bottle", "데오", "마른 피부에 얇게"], ["bag", "옷·신발", "자주 갈아입기"]], [190, 200, 170, 150], "four")),
+    "peel-steps": () => fig("각질 케어 3단계", numbered([["drop", "불리기", "미온수·샤워 후"], ["snow", "부드럽게", "각질 케어 주 1~2회"], ["heart", "보습 잠금", "크림·밤으로 마무리"]], [210, 330, 35], "three")),
+    "wrinkle-zones": () => fig("부위별 주름 케어", tiles([["star", "이마·팔자", "패치·세럼"], ["search", "눈가", "아이크림"], ["heart", "목", "넥 크림·마사지"], ["sun", "공통", "선케어는 필수"]], (x, i) => tile(x[0], i + 2, x[1], x[2]), "four")),
+    "car-causes": () => fig("차 안 냄새 5가지 원인", tiles([["drop", "습기·곰팡이", "제습제·환기"], ["sun", "에어컨 냄새", "클리너 폼"], ["bag", "음식물·쓰레기", "원인 제거·탈취"], ["heart", "땀·시트 오염", "섬유 탈취 클리너"], ["star", "열기·플라스틱", "환기·그늘 주차"]], (x, i) => tile(x[0], i + 1, x[1], x[2]))),
+    "nail-types": () => fig("네일 제품 종류", tiles([["nail", "매니큐어", "컬러·탑코트"], ["star", "젤 스티커", "붙이고 경화"], ["bottle", "네일 케어", "큐티클 오일"], ["drop", "리무버", "아세톤프리"], ["razor", "도구·램프", "파일·LED"], ["heart", "페디큐어", "발톱 전용"]], (x, i) => tile(x[0], i, x[1], x[2]))),
+    "device-types": () => fig("헤어 디바이스 종류", tiles([["dryer", "드라이어", "빠른 건조"], ["razor", "판형 스트레이트너", "매끈한 직모"], ["star", "웨이브 아이론", "C컬·웨이브"], ["half", "멀티 스타일러", "드라이+컬"], ["leaf", "두피 마사지기", "샴푸할 때"], ["shield", "열 보호", "에센스·스프레이"]], (x, i) => tile(x[0], i + 3, x[1], x[2]))),
     "men-steps": () => fig("남성 기본 루틴", numbered([["drop", "세안", "폼클렌저"], ["bottle", "보습", "올인원"], ["sun", "선케어", "아침 마무리"], ["razor", "면도 후", "진정 케어"]], [215, 190, 45, 205], "four")),
   };
 })();

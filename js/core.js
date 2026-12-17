@@ -99,6 +99,9 @@
     base: "compact", lip: "lip", eye: "palette", cheek: "palette",
     shampoo: "pump", scalp: "dropper", hairtx: "tube", bwash: "pump", blotion: "pump", hand: "tube",
     mencare: "bottle", menclean: "tube", shave: "tube", mensun: "tube", menbase: "compact", menhair: "pump", menstyle: "jar",
+    eyecare: "dropper", neck: "jar", deo: "stick", foot: "tube", exfol: "jar",
+    polish: "polish", gelsticker: "mask", nailcare: "stick", remover: "bottle", nailtool: "tool", pedi: "polish",
+    carodor: "spray", caraircare: "device", carclean: "spray", hdevice: "dryer", heatcare: "spray",
   };
   KB.art = (p) => {
     const h = p.hue, w = "#fff";
@@ -113,6 +116,12 @@
       mask: `<rect x="36" y="28" width="48" height="66" rx="6" fill="${c}"/><path d="M36 38h48" stroke="${w}" stroke-dasharray="3 3" opacity=".8"/><circle cx="60" cy="66" r="12" fill="${w}" opacity=".85"/>`,
       compact: `<circle cx="60" cy="62" r="34" fill="${c2}"/><circle cx="60" cy="62" r="26" fill="${c}"/><circle cx="60" cy="62" r="15" fill="${w}" opacity=".6"/>`,
       lip: `<rect x="46" y="66" width="28" height="30" rx="4" fill="${c2}"/><rect x="50" y="48" width="20" height="20" rx="3" fill="${w}" opacity=".9"/><path d="M50 48l4-16h12l4 16z" fill="${c}"/>`,
+      stick: `<rect x="44" y="42" width="32" height="54" rx="8" fill="${c}"/><rect x="48" y="28" width="24" height="16" rx="5" fill="${c2}"/><rect x="50" y="62" width="20" height="18" rx="3" fill="${w}" opacity=".85"/>`,
+      spray: `<rect x="46" y="50" width="28" height="46" rx="8" fill="${c}"/><rect x="52" y="38" width="16" height="14" rx="3" fill="${c2}"/><rect x="48" y="28" width="26" height="10" rx="3" fill="${c2}"/><circle cx="84" cy="30" r="3" fill="${c}" opacity=".6"/><circle cx="92" cy="25" r="2" fill="${c}" opacity=".5"/><rect x="50" y="64" width="20" height="20" rx="3" fill="${w}" opacity=".85"/>`,
+      device: `<rect x="40" y="26" width="40" height="70" rx="12" fill="${c}"/><circle cx="60" cy="50" r="14" fill="${w}" opacity=".85"/><circle cx="60" cy="50" r="6" fill="${c2}"/><rect x="48" y="76" width="24" height="6" rx="3" fill="${w}" opacity=".85"/>`,
+      polish: `<rect x="42" y="58" width="36" height="38" rx="9" fill="${c}"/><rect x="52" y="32" width="16" height="28" rx="4" fill="${c2}"/><rect x="55" y="22" width="10" height="12" rx="3" fill="${c2}"/>`,
+      tool: `<g transform="rotate(-35 60 62)"><rect x="22" y="52" width="76" height="20" rx="10" fill="${c}"/><rect x="30" y="58" width="60" height="8" rx="4" fill="${w}" opacity=".7"/></g>`,
+      dryer: `<path d="M24 38h48a15 15 0 0 1 0 30H24z" fill="${c}"/><rect x="62" y="64" width="18" height="34" rx="6" fill="${c2}" transform="rotate(14 71 80)"/><rect x="18" y="42" width="10" height="22" rx="3" fill="${c2}"/><circle cx="46" cy="53" r="5" fill="${w}" opacity=".8"/>`,
       palette: `<rect x="24" y="38" width="72" height="46" rx="8" fill="${c2}"/><circle cx="42" cy="58" r="9" fill="${c}"/><circle cx="60" cy="58" r="9" fill="${w}" opacity=".7"/><circle cx="78" cy="58" r="9" fill="${c3}"/><rect x="34" y="72" width="52" height="6" rx="3" fill="${c}"/>`,
     };
     const shape = shapes[SHAPE_OF[p.sub] || "bottle"];

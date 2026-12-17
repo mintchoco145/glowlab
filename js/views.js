@@ -60,8 +60,17 @@
     const slides = KB.BANNERS.map((b) => `<div class="slide" style="background:${b.bg}"><h2>${b.t}</h2><p>${b.p}</p><a class="btn" href="${b.href}">${b.cta}</a></div>`).join("");
     const quick = [
       ["🧴", "스킨케어", "#/shop?cat=skin"], ["💄", "메이크업", "#/shop?cat=makeup"], ["💆", "헤어·두피", "#/shop?cat=hair"], ["🛁", "바디", "#/shop?cat=body"],
-      ["☀️", "선케어", "#/shop?cat=skin&sub=sun"], ["🏆", "랭킹", "#/ranking"], ["📖", "매거진", "#/magazine"], ["🧔", "남성", "#/shop?cat=men"],
+      ["💅", "네일", "#/shop?cat=nail"], ["🧔", "남성", "#/shop?cat=men"], ["🚗", "차량·생활", "#/shop?cat=car"], ["☀️", "선케어", "#/shop?cat=skin&sub=sun"],
+      ["🏆", "랭킹", "#/ranking"], ["📖", "매거진", "#/magazine"], ["✨", "주름 케어", "#/shop?concern=wrinkle"], ["🔌", "헤어 디바이스", "#/shop?cat=hair&sub=hdevice"],
     ].map((q) => `<a href="${q[2]}"><i>${q[0]}</i>${q[1]}</a>`).join("");
+    const themes = [
+      ["땀냄새·체취", "데오드란트·바디워시·풋케어", "#/shop?concern=odor", "drop", 190],
+      ["겨울 손발·바디 각질", "우레아·각질 케어·보습", "#/shop?concern=peel", "snow", 210],
+      ["목·얼굴 주름", "넥 크림·아이크림·세럼", "#/shop?concern=wrinkle", "star", 285],
+      ["차 안 냄새·습기", "방향제로 부족할 때", "#/shop?cat=car", "car", 205],
+      ["네일·페디큐어", "매니큐어·젤·케어·도구", "#/shop?cat=nail", "nail", 335],
+      ["헤어 디바이스", "드라이어·고데기·열 보호", "#/shop?cat=hair&sub=hdevice", "dryer", 270],
+    ].map((t) => `<a class="acard" href="${t[2]}"><div class="cover tilebox">${KB.tileSvg(t[3], t[4])}</div><div class="tx"><h3>${t[0]}</h3><p>${t[1]}</p></div></a>`).join("");
 
     const meCard = hasP
       ? `<div class="me-card"><h3>내 뷰티 프로필 기반 추천</h3><div class="me-row">${profileChips()}</div><p>아래 상품은 내 진단 결과에 맞춰 정렬됐어요.</p></div>`
@@ -79,6 +88,7 @@
         <div class="banner-wrap"><div class="banner" id="banner">${slides}</div><div class="dots" id="dots">${KB.BANNERS.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("")}</div></div>
         <div class="quick">${quick}</div>
         ${meCard}
+        <section class="sec">${secHead("고민별 쇼핑", "땀냄새부터 차량·네일·헤어 디바이스까지")}<div class="mag-grid">${themes}</div></section>
         <section class="sec">${secHead(hasP ? "나를 위한 추천" : "지금 인기 있는 상품", hasP ? "진단 결과 기반" : "한국 기준 인기순", hasP ? "#/shop?me=1" : "#/ranking")}${hrow(rec)}</section>
         <section class="sec">${secHead("이번 달 트렌드", "샘플 콘텐츠")}<div class="mag-grid">${trends}</div></section>
         <section class="sec">${secHead("오늘의 랭킹 TOP 5", "한국 · 전체", "#/ranking")}${grid(top5, {}).replace(/class="pcard"/g, 'class="pcard"')}</section>
@@ -151,6 +161,7 @@
     if (q.price === "1") list = list.filter((p) => p.price < 15000);
     if (q.price === "2") list = list.filter((p) => p.price >= 15000 && p.price < 25000);
     if (q.price === "3") list = list.filter((p) => p.price >= 25000);
+    if (q.concern) list = list.filter((p) => p.concerns.includes(q.concern));
     if (q.me === "1") list = list.filter((p) => KB.match(p).length);
     const s = q.sort || "rec";
     if (s === "rec") list.sort((a, b) => KB.score(b) - KB.score(a));
@@ -174,11 +185,12 @@
     const toneChips = Object.keys(KB.SEASON).map((k) => chip(KB.SEASON[k], "tone", k)).join("");
     const scalpChips = Object.keys(KB.SCALP).map((k) => chip(KB.SCALP[k], "scalp", k)).join("");
     const priceChips = [["1", "1.5만원 미만"], ["2", "1.5~2.5만원"], ["3", "2.5만원 이상"]].map(([v, l]) => chip(l, "price", v)).join("");
-    const active = ["skin", "tone", "scalp", "price", "brand", "q", "me"].filter((k) => q[k]);
-    const labels = { skin: (v) => KB.SKIN[v] + " 피부", tone: (v) => KB.SEASON[v], scalp: (v) => KB.SCALP[v] + " 두피", price: (v) => ({ 1: "1.5만원 미만", 2: "1.5~2.5만원", 3: "2.5만원 이상" }[v]), brand: (v) => (KB.BRANDS.find((b) => b.id === v) || {}).name, q: (v) => "'" + v + "'", me: () => "내게 맞는 상품만" };
+    const concernChips = ["odor", "peel", "wrinkle", "acne", "dull", "redness", "dry", "sun"].map((k) => chip(KB.CONCERN[k], "concern", k)).join("");
+    const active = ["skin", "tone", "scalp", "price", "concern", "brand", "q", "me"].filter((k) => q[k]);
+    const labels = { skin: (v) => KB.SKIN[v] + " 피부", tone: (v) => KB.SEASON[v], scalp: (v) => KB.SCALP[v] + " 두피", price: (v) => ({ 1: "1.5만원 미만", 2: "1.5~2.5만원", 3: "2.5만원 이상" }[v]), brand: (v) => (KB.BRANDS.find((b) => b.id === v) || {}).name, q: (v) => "'" + v + "'", me: () => "내게 맞는 상품만", concern: (v) => (KB.CONCERN[v] || v) + " 고민" };
     const activeChips = active.map((k) => `<a class="chip pk x" href="${KB.href("/shop", Object.assign({}, q, { [k]: "" }))}" aria-label="${e(labels[k](q[k]))} 필터 해제">${e(labels[k](q[k]))} ✕</a>`).join("");
     const meOn = q.me === "1";
-    const title = q.q ? `'${e(q.q)}' 검색 결과` : q.cat ? KB.CATS.find((c) => c.id === q.cat).name : "카테고리";
+    const title = q.q ? `'${e(q.q)}' 검색 결과` : q.concern ? (KB.CONCERN[q.concern] || "고민") + " 고민 모음" : q.cat ? KB.CATS.find((c) => c.id === q.cat).name : "카테고리";
     return {
       title, nav: "shop",
       html: `<div class="page">
@@ -186,10 +198,11 @@
         <div class="chips" aria-label="카테고리">${catChips}</div>
         ${subChips ? `<div class="chips" aria-label="소분류">${subChips}</div>` : ""}
         ${KB.hasProfile() ? `<a class="me-toggle ${meOn ? "on" : ""}" href="${KB.href("/shop", Object.assign({}, q, { me: meOn ? "" : "1" }))}">✨ 내게 맞는 상품만 보기 <span style="margin-left:auto">${meOn ? "ON" : "OFF"}</span></a>` : `<a class="me-toggle" href="#/diagnose">✨ 진단하면 '내게 맞는 상품만' 볼 수 있어요 <span style="margin-left:auto">›</span></a>`}
-        <details class="fold" style="margin-top:10px" ${active.some((k) => ["skin", "tone", "scalp", "price"].includes(k)) ? "open" : ""}><summary>상세 필터 <span aria-hidden="true">▾</span></summary><div class="fbody">
+        <details class="fold" style="margin-top:10px" ${active.some((k) => ["skin", "tone", "scalp", "price", "concern"].includes(k)) ? "open" : ""}><summary>상세 필터 <span aria-hidden="true">▾</span></summary><div class="fbody">
           <div class="fgroup"><div class="flabel">피부 타입</div><div class="chips">${skinChips}</div></div>
           <div class="fgroup"><div class="flabel">퍼스널컬러(메이크업)</div><div class="chips">${toneChips}</div></div>
           <div class="fgroup"><div class="flabel">두피 타입(헤어)</div><div class="chips">${scalpChips}</div></div>
+          <div class="fgroup"><div class="flabel">고민</div><div class="chips">${concernChips}</div></div>
           <div class="fgroup"><div class="flabel">가격</div><div class="chips">${priceChips}</div></div>
         </div></details>
         ${activeChips ? `<div class="chips" style="margin-top:8px">${activeChips}</div>` : ""}
@@ -240,7 +253,7 @@
       ? (m.length ? `<div class="match-box">${m.map((x) => "✓ " + matchText(x, p)).join("<br>")}</div>` : `<div class="match-box none">내 프로필 기준으로 특별히 맞는 포인트는 없어요. 다른 후보도 둘러보세요.</div>`)
       : `<a class="match-box none" href="#/diagnose">✨ 진단하면 이 상품이 내게 맞는지 알려드려요 ›</a>`;
     const on = KB.isWish(p.id);
-    const ing = p.ings.length ? `<div class="ing-list">${p.ings.map((i) => `<button class="ing ${KB.INGS[i] ? "k" : ""}" data-act="ing" data-ing="${e(i)}">${e(i)}</button>`).join("")}</div><div class="ing-desc" id="ingDesc" aria-live="polite"></div><p style="margin-top:8px;font-size:12.5px;color:var(--mute)">성분 이름을 누르면 쉬운 설명이 나와요.</p>` : "<p>메이크업 제품은 주요 성분 정보를 제공하지 않아요(샘플).</p>";
+    const ing = p.ings.length ? `<div class="ing-list">${p.ings.map((i) => `<button class="ing ${KB.INGS[i] ? "k" : ""}" data-act="ing" data-ing="${e(i)}">${e(i)}</button>`).join("")}</div><div class="ing-desc" id="ingDesc" aria-live="polite"></div><p style="margin-top:8px;font-size:12.5px;color:var(--mute)">성분 이름을 누르면 쉬운 설명이 나와요.</p>` : "<p>이 제품군은 주요 성분 정보가 없는 샘플이에요.</p>";
     const h = KB.products.length;
     const revs = [0, 1, 2, 3].map((k) => REVIEWS[(p.id * 3 + k * 2) % REVIEWS.length].concat(NICKS[(p.id + k * 5) % NICKS.length]));
     const rv = revs.map((r) => `<div class="review"><div class="who"><b>${r[2]}</b><span class="stars" aria-label="별점 ${r[1]}점">${"★".repeat(r[1])}${"☆".repeat(5 - r[1])}</span></div><p>${r[0]}</p></div>`).join("");
@@ -394,7 +407,8 @@
         <div class="result-hero" style="background:linear-gradient(135deg,#3cc7ae,#2a8fb5)"><small>나의 피부 타입은</small><h1>${R.icon} ${KB.SKIN[pr.type]} 피부</h1><p>${R.desc}</p>${cc ? `<div class="kw">${(pr.concerns || []).map((c) => `<span>#${KB.CONCERN[c]}</span>`).join("")}</div>` : ""}</div>
         <div class="two"><div class="box"><h3>☀️ 아침 루틴</h3><ol class="steps">${R.am.map((s) => `<li>${s}</li>`).join("")}</ol></div><div class="box"><h3>🌙 저녁 루틴</h3><ol class="steps">${R.pm.map((s) => `<li>${s}</li>`).join("")}</ol></div></div>
         <div class="box"><h3>도움이 되는 성분</h3><div class="ing-list">${R.good.map((g) => `<a class="ing k" href="${KB.href("/shop", { q: g.replace(/\(.*\)/, "") })}">${g}</a>`).join("")}</div><div class="tip" style="margin-top:12px;background:var(--mint-l);color:#0f7a66">💡 ${R.tip}</div></div>
-        <section class="sec">${secHead("내 피부 맞춤 추천", "", KB.href("/shop", { cat: "skin", skin: pr.type }), "전체보기")}${hrow(recs)}</section>${tail}</div>` };
+        <section class="sec">${secHead("내 피부 맞춤 추천", "", KB.href("/shop", { cat: "skin", skin: pr.type }), "전체보기")}${hrow(recs)}</section>
+        ${(pr.concerns || []).length ? `<section class="sec">${secHead("내 고민 맞춤 상품", (pr.concerns || []).map((c) => KB.CONCERN[c]).join("·"))}${hrow(recommend((p) => p.cat !== "hair" && p.cat !== "makeup" && (pr.concerns || []).some((c) => p.concerns.includes(c)), 8))}</section>` : ""}${tail}</div>` };
     }
     const R = KB.SCALP_RES[pr.type];
     const recs = recommend((p) => (p.cat === "hair" || p.sub === "menhair") && p.scalp.includes(pr.type), 8);
