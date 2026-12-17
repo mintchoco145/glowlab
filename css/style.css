@@ -202,6 +202,13 @@ details.fold .fbody{padding:10px 0 6px}
 .rating-big{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .rating-big .num{font-size:34px;font-weight:900}
 
+/* 결과 공유 카드 */
+.share-box{text-align:center}
+.share-box h3{text-align:left}
+#shareImg{width:100%;max-width:340px;height:auto;aspect-ratio:4/5;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.14);background:var(--bg);margin:6px auto 0;display:block}
+.share-note{font-size:12.5px;color:var(--mute);margin:10px 0}
+.share-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.share-btns .btn{flex:1;max-width:180px}
 /* 나의 루틴 */
 .rt-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rt-step{display:flex;gap:10px;align-items:flex-start;position:relative}

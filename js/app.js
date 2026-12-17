@@ -43,6 +43,7 @@
     updateBadge();
     if (!keepScroll) { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
     if (v.after) v.after();
+    if (KB.afterRender) KB.afterRender();
   }
   function updateBadge() {
     const n = KB.cartCount(), b = document.getElementById("cartBadge");
@@ -62,6 +63,10 @@
       KB.toast(on ? "찜 목록에 담았어요 ♥" : "찜을 해제했어요");
       KB.$$(`[data-act="wish"][data-id="${id}"]`).forEach((b) => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       if (KB.parseHash().q.tab === "wish" && !on) rerender();
+    } else if (act === "card-save") {
+      KB.saveCard(el.dataset.kind).then(() => KB.toast("결과 카드를 저장했어요 🖼️"));
+    } else if (act === "card-send") {
+      KB.sendCard(el.dataset.kind).then((r) => { if (r === "saved") KB.toast("공유가 안 되는 기기라 이미지로 저장했어요"); else if (r === "shared") KB.toast("공유했어요 ✨"); });
     } else if (act === "rt-swap") {
       const r = KB.S.routine || (KB.S.routine = {});
       r[el.dataset.sub] = (r[el.dataset.sub] || 0) + 1; KB.save(); rerender();

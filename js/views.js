@@ -401,7 +401,8 @@
     if (!pr) return diagHub();
     const others = ["color", "skin", "scalp"].filter((k) => k !== kind && !KB.S.profile[k]);
     const nextCta = others.length ? `<a class="btn block" href="#/diagnose/${others[0]}">${KB.DIAG[others[0]].icon} ${KB.DIAG[others[0]].name} 진단도 해볼까요?</a>` : `<a class="btn block" href="#/shop?me=1">내게 맞는 상품 모아보기</a>`;
-    const tail = `<div class="pad" style="margin-top:18px;display:grid;gap:8px">${nextCta}<a class="btn line block" href="#/diagnose/${kind}">다시 진단하기</a></div><p class="disclaimer">진단 결과는 참고용이며 의학적 진단이 아니에요.</p>${footer()}`;
+    const share = `<div class="box share-box"><h3>🖼️ 내 결과 카드</h3><img id="shareImg" data-kind="${kind}" alt="${e(KB.DIAG[kind].name)} 결과 카드 미리보기" width="540" height="675"><p class="share-note">이미지는 이 기기에서만 만들어지고 어디에도 업로드되지 않아요. 이름 같은 개인정보도 들어가지 않아요.</p><div class="share-btns"><button class="btn" data-act="card-send" data-kind="${kind}">공유하기</button><button class="btn line" data-act="card-save" data-kind="${kind}">이미지 저장</button></div></div>`;
+    const tail = `${share}<div class="pad" style="margin-top:18px;display:grid;gap:8px">${nextCta}<a class="btn line block" href="#/diagnose/${kind}">다시 진단하기</a></div><p class="disclaimer">진단 결과는 참고용이며 의학적 진단이 아니에요.</p>${footer()}`;
     if (kind === "color") {
       const R = KB.COLOR_RES[pr.season];
       const recs = recommend((p) => p.tone.includes(pr.season), 8);
