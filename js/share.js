@@ -10,10 +10,12 @@
   function wrap(ctx, text, x, y, maxW, lh, maxLines) {
     const lines = [];
     let cur = "";
-    for (const ch of String(text)) {
-      if (ctx.measureText(cur + ch).width > maxW) { lines.push(cur); cur = ch; } else cur += ch;
+    /* 영어(띄어쓰기 언어)는 단어 단위로, 한국어는 글자 단위로 줄바꿈해요. */
+    const units = /[가-힣]/.test(text) ? Array.from(String(text)) : String(text).split(/(?<= )/);
+    for (const ch of units) {
+      if (cur && ctx.measureText((cur + ch).trimEnd()).width > maxW) { lines.push(cur.trimEnd()); cur = ch; } else cur += ch;
     }
-    if (cur) lines.push(cur);
+    if (cur) lines.push(cur.trimEnd());
     lines.slice(0, maxLines || 99).forEach((l, i) => ctx.fillText(l, x, y + i * lh));
     return Math.min(lines.length, maxLines || 99) * lh;
   }
@@ -47,6 +49,10 @@
   KB.shareCard = (kind) => {
     const d = content(kind);
     if (!d) return null;
+    /* 영어 모드면 카드 글자도 영어로 (한국어 모드에서는 그대로) */
+    const T = (s) => (s ? KB.tr(s) : s);
+    ["label", "title", "sub", "desc", "swLabel", "listLabel"].forEach((k) => { d[k] = T(d[k]); });
+    ["tags", "list"].forEach((k) => { if (d[k]) d[k] = d[k].map(T); });
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
@@ -62,8 +68,12 @@
     ctx.font = `700 40px ${FONT}`; ctx.fillText("GLOWLAB", 80, 120);
     ctx.font = `500 40px ${FONT}`; ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillText(d.label, 80, 290);
     ctx.font = `700 40px ${FONT}`; ctx.font = `120px ${FONT}`; ctx.fillText(d.icon, W - 220, 300);
-    ctx.fillStyle = "#fff"; ctx.font = `800 120px ${FONT}`; ctx.fillText(d.title, 80, 430);
+    ctx.fillStyle = "#fff";
+    let tsize = 120; // 제목이 길면 글자 크기를 줄여서 카드 안에 맞춰요
+    do { ctx.font = `800 ${tsize}px ${FONT}`; tsize -= 6; } while (ctx.measureText(d.title).width > W - 160 && tsize > 60);
+    ctx.fillText(d.title, 80, 430);
     let y = 490;
+    if (d.sub && d.sub === d.title) d.sub = "";
     if (d.sub) { ctx.font = `600 48px ${FONT}`; ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.fillText(d.sub, 80, y + 12); y += 50; }
     // 태그
     let x = 80; y += 30;
@@ -73,7 +83,7 @@
     ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.font = `500 44px ${FONT}`;
     y += wrap(ctx, d.desc, 80, y, W - 160, 70, 4) + 40;
     // 하단 블록
-    const bx = 60, bw = W - 120, by = Math.max(y, 880), bh = 300;
+    const bx = 60, bw = W - 120, bh = 300, by = Math.min(Math.max(y, 860), H - 120 - bh);
     ctx.fillStyle = "rgba(255,255,255,.94)";
     ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 36); ctx.fill();
     ctx.fillStyle = "#555"; ctx.font = `700 36px ${FONT}`;
@@ -92,13 +102,13 @@
         lx += w + 12;
       });
     } else {
-      ctx.fillText("나에게 맞는 두피 케어", bx + 44, by + 76);
+      ctx.fillText(T("나에게 맞는 두피 케어"), bx + 44, by + 76);
       ctx.fillStyle = "#666"; ctx.font = `500 36px ${FONT}`;
-      wrap(ctx, "GLOWLAB에서 두피 타입에 맞는 샴푸·두피 케어를 골라 보세요.", bx + 44, by + 140, bw - 88, 56, 3);
+      wrap(ctx, T("GLOWLAB에서 두피 타입에 맞는 샴푸·두피 케어를 골라 보세요."), bx + 44, by + 140, bw - 88, 56, 3);
     }
     // 푸터
     ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = `500 30px ${FONT}`;
-    ctx.fillText("GLOWLAB 뷰티 진단 · 가상 프로토타입 · 참고용 결과예요", 80, H - 70);
+    ctx.fillText(T("GLOWLAB 뷰티 진단 · 가상 프로토타입 · 참고용 결과예요"), 80, H - 70);
     return cv;
   };
 
@@ -124,7 +134,7 @@
     const blob = await toBlob(cv);
     const file = new File([blob], FILE[kind], { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: "GLOWLAB 뷰티 진단 결과" }); return "shared"; } catch (e) { return "cancel"; }
+      try { await navigator.share({ files: [file], title: KB.tr("GLOWLAB 뷰티 진단 결과") }); return "shared"; } catch (e) { return "cancel"; }
     }
     await KB.saveCard(kind);
     return "saved";

@@ -262,6 +262,17 @@
     "두피 타입별 관리 기본기": "Scalp care basics by type", "얼굴만큼 중요한 두피 컨디션": "Scalp condition matters as much as your face",
     "찾으시는 페이지가 없어요.": "We couldn't find that page.", "홈으로": "Back to home",
     "일반 정보 준비 중이에요.": "General information is coming soon.",
+    "가상 일러스트": "Fictional illustration", "이어서 읽기": "Keep reading", "가장 가까운 것을 골라 주세요.": "Pick the closest one.",
+    "요즘 가장 신경 쓰이는 피부 고민은?": "What skin concerns bother you most these days?",
+    "여러 개 선택할 수 있어요. (선택 안 해도 돼요)": "You can pick several. (Or none.)",
+    "‹ 이전": "‹ Previous", "최근 본 상품이 없어요.": "No recently viewed products.", "둘러보기": "Browse", "찜": "Wishlist", "주문": "Order",
+    "받는 분 이름을 입력해 주세요.": "Please enter the recipient's name.",
+    "프로토타입 안내 확인에 체크해 주세요.": "Please tick the prototype notice checkbox.",
+    "나의 퍼스널컬러": "My personal color", "나의 피부 타입": "My skin type", "나의 두피 타입": "My scalp type",
+    "나에게 맞는 두피 케어": "Scalp care that suits me",
+    "GLOWLAB에서 두피 타입에 맞는 샴푸·두피 케어를 골라 보세요.": "Pick shampoos and scalp care that match your scalp type at GLOWLAB.",
+    "GLOWLAB 뷰티 진단 · 가상 프로토타입 · 참고용 결과예요": "GLOWLAB Beauty Diagnosis · Fictional prototype · For reference only",
+    "GLOWLAB 뷰티 진단 결과": "GLOWLAB beauty diagnosis result",
     "피부 타입 진단": "Skin type diagnosis", "두피 타입 진단": "Scalp type diagnosis", "스킨케어 성향": "Skincare tendencies",
     "K-Beauty 사례": "K-Beauty cases", "스타일링 비교": "Styling comparison", "주문서": "Order form", "페이지 없음": "Page not found", "헤어": "Hair",
     "오류": "Error", "화면을 그리는 중 문제가 생겼어요.": "Something went wrong while drawing the screen.",
@@ -339,12 +350,16 @@
     [/^(.+) 고민 모음$/, (m) => tr(m[1]) + " concerns collection"],
     [/^(.+) ✕$/, (m) => tr(m[1]) + " ✕"],
     [/^약 (\d+)분$/, (m) => "about " + m[1] + " min"],
+    [/^(\d+)분 읽기$/, (m) => m[1] + " min read"],
+    [/^(\p{Extended_Pictographic}️?) (.+)$/u, (m) => m[1] + " " + tr(m[2])],
+    [/^(\S+) (.+) 진단도 해볼까요\?$/, (m) => m[1] + " Try the " + tr(m[2]).toLowerCase() + " diagnosis too?"],
+    [/^권장 샴푸 (.+)$/, (m) => "Wash " + tr(m[1])],
     [/^✓ (.+)$/, (m) => "✓ " + tr(m[1])],
     [/^(.+) 피부에 잘 맞는 상품이에요\.$/, (m) => "A good match for " + tr(m[1]).toLowerCase() + " skin."],
     [/^(.+) 컬러에 어울려요\.$/, (m) => "Suits the " + tr(m[1]) + " palette."],
     [/^(.+) 두피에 추천해요\.$/, (m) => "Recommended for " + tr(m[1]).toLowerCase() + " scalp."],
     [/^내 고민\((.+)\)에 도움이 되는 성분이 들어 있어요\.$/, (m) => "Contains ingredients that help with my concern (" + tr(m[1]) + ")."],
-    [/^#권장 샴푸 주기 (.+)$/, (m) => "#Suggested wash frequency: " + m[1]],
+    [/^#권장 샴푸 주기 (.+)$/, (m) => "#Suggested wash frequency: " + tr(m[1])],
     [/^#(.+)$/, (m) => "#" + tr(m[1])],
     [/^(.+) 결과 카드 미리보기$/, (m) => tr(m[1]) + " result card preview"],
     [/^(.+) 선택$/, (m) => "Choose " + tr(m[1])],
@@ -352,6 +367,8 @@
 
   /* ---------- 5. 번역 함수 ---------- */
   const norm = (s) => s.replace(/\s+/g, " ").trim();
+  /* 2단계 사전(js/i18n-*.js)은 먼저 읽어 두었다가 여기서 합쳐요. 이미 있는 말은 덮어쓰지 않아요. */
+  (KB.I18N_EXTRA || []).forEach((d) => Object.keys(d).forEach((k) => { const nk = norm(k); if (!(nk in MAP)) MAP[nk] = d[k]; }));
   function tr(text) {
     if (!text || !/[가-힣]/.test(text)) return text;
     const lead = text.match(/^\s*/)[0], tail = text.match(/\s*$/)[0];
