@@ -44,6 +44,7 @@
     if (!keepScroll) { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
     if (v.after) v.after();
     if (KB.afterRender) KB.afterRender();
+    if (KB.i18nApply) KB.i18nApply();
   }
   function updateBadge() {
     const n = KB.cartCount(), b = document.getElementById("cartBadge");
@@ -63,6 +64,8 @@
       KB.toast(on ? "찜 목록에 담았어요 ♥" : "찜을 해제했어요");
       KB.$$(`[data-act="wish"][data-id="${id}"]`).forEach((b) => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       if (KB.parseHash().q.tab === "wish" && !on) rerender();
+    } else if (act === "lang") {
+      KB.setLang(KB.lang === "en" ? "ko" : "en"); rerender();
     } else if (act === "card-save") {
       KB.saveCard(el.dataset.kind).then(() => KB.toast("결과 카드를 저장했어요 🖼️"));
     } else if (act === "card-send") {
@@ -94,12 +97,12 @@
     } else if (act === "ing") {
       const box = KB.$("#ingDesc"), name = el.dataset.ing, d = KB.INGS[name];
       KB.$$(".ing").forEach((x) => x.classList.toggle("on", x === el));
-      box.textContent = d ? name + " : " + d : name + " : 일반 정보 준비 중이에요.";
+      box.textContent = KB.tr(name) + " : " + (d ? KB.tr(d) : KB.tr("일반 정보 준비 중이에요."));
       box.classList.add("show");
     } else if (act === "clear-search") {
       KB.S.searches = []; KB.save(); rerender();
     } else if (act === "reset") {
-      if (confirm("프로필·찜·장바구니·주문내역을 모두 지울까요?")) { KB.resetAll(); KB.toast("초기화했어요"); rerender(); }
+      if (confirm(KB.tr("프로필·찜·장바구니·주문내역을 모두 지울까요?"))) { KB.resetAll(); KB.toast("초기화했어요"); rerender(); }
     } else if (act === "ans") {
       const r = KB.run; r.ans[r.i] = Number(el.dataset.k);
       el.parentNode.querySelectorAll(".opt").forEach((o) => o.classList.toggle("on", o === el));
