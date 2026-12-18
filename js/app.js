@@ -51,6 +51,7 @@
     b.textContent = n; b.hidden = n === 0;
   }
   const rerender = () => render(true);
+  KB.rerender = rerender;
 
   window.addEventListener("hashchange", () => render(false));
 

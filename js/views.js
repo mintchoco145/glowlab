@@ -414,7 +414,7 @@
 
   /* 염색·탈색 상품: 주의사항·부작용·내 두피 맞춤 경고 */
   function safetyBox(p) {
-    const S = KB.SAFETY && KB.SAFETY[p.sub];
+    const S = KB.SAFETY && (p.sub === "bleach" || p.sub === "dye") ? KB.SAFETY[p.sub] : null;
     if (!S) return "";
     const sc = KB.S.profile.scalp;
     const mine = sc ? `<p class="safe-me"><b>💆 내 두피(${KB.SCALP[sc.type]}) 맞춤 주의</b><br>${e(KB.SAFETY.scalp[sc.type])}</p>` : `<p class="safe-me"><a href="#/diagnose/scalp">두피 진단을 하면 내 두피에 맞는 주의사항을 보여드려요 ›</a></p>`;

@@ -30,3 +30,11 @@ python -m http.server 8080
 - 상품·브랜드·가격·리뷰·사례는 모두 **가상 샘플**이며 실존 브랜드와 무관합니다.
 - 결제는 **모의**이며 카드 정보 등을 받지 않습니다. 모든 데이터는 브라우저에만 저장됩니다.
 - 진단 결과는 참고용이며 의학적 진단이 아닙니다.
+
+## Vercel · Supabase 연결
+
+- **Vercel**: 이 저장소를 Vercel에 Import하면 빌드 설정 없이 그대로 배포돼요 (정적 사이트). `main`에 푸시할 때마다 자동으로 다시 배포돼요.
+- **Supabase(선택, 읽기 전용)**: 상품명·가격·설명·배지를 DB에서 읽어 와요. 설정이 비어 있거나 실패하면 내장 데이터로 동작해요.
+  1. Supabase에서 새 프로젝트를 만들고 `SQL Editor`에 `supabase/schema.sql` 내용을 붙여 넣어 실행해요 (테이블 + 읽기 전용 정책 + 상품 231개).
+  2. `Project Settings > API`의 **Project URL**과 **anon public** 키를 `js/config.js`에 넣고 푸시해요.
+  3. ⚠️ `service_role` 키는 절대 넣지 마세요. anon 키는 공개돼도 되도록 RLS(읽기 전용 정책)로 보호돼요.
