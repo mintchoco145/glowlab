@@ -3,7 +3,7 @@
   "use strict";
   const KB = window.KB;
   const W = 1080, H = 1350;
-  const FONT = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif";
+  const FONT = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Yu Gothic UI','Microsoft YaHei','Hiragino Sans','PingFang SC',system-ui,sans-serif";
 
   const hexes = (css) => (css.match(/#[0-9a-fA-F]{6}/g) || ["#ff7a59", "#ff5a7e"]);
 
@@ -11,7 +11,7 @@
     const lines = [];
     let cur = "";
     /* 영어(띄어쓰기 언어)는 단어 단위로, 한국어는 글자 단위로 줄바꿈해요. */
-    const units = /[가-힣]/.test(text) ? Array.from(String(text)) : String(text).split(/(?<= )/);
+    const units = KB.lang !== "en" ? Array.from(String(text)) : String(text).split(/(?<= )/);
     for (const ch of units) {
       if (cur && ctx.measureText((cur + ch).trimEnd()).width > maxW) { lines.push(cur.trimEnd()); cur = ch; } else cur += ch;
     }

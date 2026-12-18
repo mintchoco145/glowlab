@@ -124,7 +124,8 @@
   function hay(p, withSub) {
     const ko = p.name + p.brandName + (withSub ? p.subName : "") + p.ings.join(" ");
     const en = (KB.EN_NAME && KB.EN_NAME[p.id] || "") + " " + (KB.trEn ? KB.trEn(p.brandName + " " + (withSub ? p.subName + " " : "") + p.ings.join(" ")) : "");
-    return (ko + " " + en).toLowerCase();
+    const cur = KB.lang === "ja" || KB.lang === "zh" ? " " + KB.tr(p.name + " " + p.brandName + " " + (withSub ? p.subName + " " : "") + p.ings.join(" ")) : "";
+    return (ko + " " + en + cur).toLowerCase();
   }
   function search() {
     const rec = KB.S.searches.map((s) => `<a class="chip x" href="${KB.href("/shop", { q: s })}">${e(s)}</a>`).join("");
@@ -506,7 +507,7 @@
       const l = KB.S.recent.map(KB.P).filter(Boolean);
       body = l.length ? grid(l) : empty("👀", "최근 본 상품이 없어요.", '<a class="btn" href="#/shop">둘러보기</a>');
     } else if (tab === "orders") {
-      body = KB.S.orders.length ? KB.S.orders.map((o) => `<div class="order"><div class="top"><span>${new Date(o.at).toLocaleDateString(KB.lang === "en" ? "en-US" : "ko-KR")} · ${e(o.id)}</span><span class="tag gray">모의 주문</span></div><div class="its">${o.items.map((i) => `${e(i.name)}${i.opt ? ` (${e(i.opt)})` : ""} × ${i.qty}`).join("<br>")}</div><div class="tot">${won(o.total)}</div></div>`).join("") : empty("🧾", "주문내역이 없어요.", '<a class="btn" href="#/shop">쇼핑하러 가기</a>');
+      body = KB.S.orders.length ? KB.S.orders.map((o) => `<div class="order"><div class="top"><span>${new Date(o.at).toLocaleDateString({ ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN" }[KB.lang])} · ${e(o.id)}</span><span class="tag gray">모의 주문</span></div><div class="its">${o.items.map((i) => `${e(i.name)}${i.opt ? ` (${e(i.opt)})` : ""} × ${i.qty}`).join("<br>")}</div><div class="tot">${won(o.total)}</div></div>`).join("") : empty("🧾", "주문내역이 없어요.", '<a class="btn" href="#/shop">쇼핑하러 가기</a>');
     } else {
       const pr = KB.S.profile;
       const row = (k, ico, bg, label, val) => `<div class="pf"><div class="ico" style="background:${bg}">${ico}</div><div class="tx"><h4>${label}</h4><b>${val || "아직 진단 전이에요"}</b></div>${val ? `<a class="btn line sm" href="#/result/${k}">결과</a>` : `<a class="btn sm" href="#/diagnose/${k}">진단</a>`}</div>`;

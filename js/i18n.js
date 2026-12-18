@@ -390,15 +390,18 @@
     /* 아직 번역 안 된 한국어가 영어와 뒤섞이면 보기 나빠서, 한글이 남으면 원문 그대로 둬요. */
     return /[가-힣]/.test(r) ? c : r;
   }
-  KB.tr = (s) => (KB.lang === "en" ? tr(s) : s);
+  /* 언어별 번역기: en은 이 파일, ja·zh는 i18n-cjk.js가 KB.engines에 등록해요. */
+  KB.LANGS = ["ko", "en", "ja", "zh"];
+  KB.engines = { en: tr };
+  KB.tr = (s) => { if (KB.lang === "ko") return s; const f = KB.engines[KB.lang]; return f ? f(s) : s; };
 
   /* ---------- 6. 화면에 적용 ---------- */
-  KB.lang = S.lang === "en" ? "en" : "ko";
+  KB.lang = KB.LANGS.indexOf(S.lang) >= 0 ? S.lang : "ko";
   const TXT = new WeakMap(), ATTR = new WeakMap();
   const ATTRS = ["aria-label", "placeholder", "alt", "title", "content"];
 
   function walk(root) {
-    const en = KB.lang === "en";
+    const en = KB.lang !== "ko";
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     const list = [];
     for (let n = w.nextNode(); n; n = w.nextNode()) list.push(n);
@@ -406,7 +409,7 @@
       const p = n.parentElement;
       if (!p || p.closest("[data-noi18n],script,style")) return;
       if (!TXT.has(n)) { if (!/[가-힣]/.test(n.nodeValue)) return; TXT.set(n, n.nodeValue); }
-      const orig = TXT.get(n), val = en ? tr(orig) : orig;
+      const orig = TXT.get(n), val = en ? KB.tr(orig) : orig;
       if (n.nodeValue !== val) n.nodeValue = val;
     });
     root.querySelectorAll("[aria-label],[placeholder],[alt],[title]").forEach((el) => {
@@ -415,30 +418,31 @@
         if (!el.hasAttribute(a)) return;
         let m = ATTR.get(el); if (!m) ATTR.set(el, (m = {}));
         if (!(a in m)) { const v = el.getAttribute(a); if (!/[가-힣]/.test(v)) return; m[a] = v; }
-        const val = en ? tr(m[a]) : m[a];
+        const val = en ? KB.tr(m[a]) : m[a];
         if (el.getAttribute(a) !== val) el.setAttribute(a, val);
       });
     });
   }
 
   KB.trEn = tr; // 언어와 상관없이 영어로 바꾼 글자 (검색용)
-  let used = KB.lang === "en";
+  let used = KB.lang !== "ko";
   KB.i18nApply = () => {
-    if (KB.lang === "en") used = true;
+    if (KB.lang !== "ko") used = true;
     if (used) walk(document.body);
-    document.documentElement.lang = KB.lang;
+    document.documentElement.lang = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN" }[KB.lang];
     const meta = document.querySelector('meta[name="description"]');
     if (meta) {
       if (!meta.dataset.ko) meta.dataset.ko = meta.getAttribute("content");
-      meta.setAttribute("content", KB.lang === "en" ? tr(meta.dataset.ko) : meta.dataset.ko);
+      meta.setAttribute("content", KB.tr(meta.dataset.ko));
     }
-    if (KB.lang === "en") document.title = document.title.split(" · ").map((x) => tr(x)).join(" · ");
+    if (KB.lang !== "ko") document.title = document.title.split(" · ").map((x) => KB.tr(x)).join(" · ");
     const b = document.getElementById("langBtn");
-    if (b) { b.textContent = KB.lang === "en" ? "한" : "EN"; b.setAttribute("aria-label", KB.lang === "en" ? "한국어로 전환 (Switch to Korean)" : "Switch to English (영어로 전환)"); }
+    if (b) b.value = KB.lang; // 언어 선택 상자 (한국어·English·日本語·中文)
   };
 
   KB.setLang = (l) => {
-    KB.lang = l === "en" ? "en" : "ko";
+    KB.lang = KB.LANGS.indexOf(l) >= 0 ? l : "ko";
     S.lang = KB.lang; KB.save();
   };
+  KB._i18n = { EX, PN, BR, ING, CAT, SUB, TOK, norm }; // 번역 작업·점검용
 })();

@@ -64,8 +64,6 @@
       KB.toast(on ? "찜 목록에 담았어요 ♥" : "찜을 해제했어요");
       KB.$$(`[data-act="wish"][data-id="${id}"]`).forEach((b) => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       if (KB.parseHash().q.tab === "wish" && !on) rerender();
-    } else if (act === "lang") {
-      KB.setLang(KB.lang === "en" ? "ko" : "en"); rerender();
     } else if (act === "card-save") {
       KB.saveCard(el.dataset.kind).then(() => KB.toast("결과 카드를 저장했어요 🖼️"));
     } else if (act === "card-send") {
@@ -137,7 +135,9 @@
 
   document.addEventListener("change", (ev) => {
     const el = ev.target.closest("[data-change]");
-    if (el && el.dataset.change === "sort") {
+    if (el && el.dataset.change === "lang") {
+      KB.setLang(el.value); rerender();
+    } else if (el && el.dataset.change === "sort") {
       const { q } = KB.parseHash();
       KB.go("/shop", Object.assign({}, q, { sort: el.value }));
     }

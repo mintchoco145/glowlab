@@ -4,7 +4,7 @@
 
   KB.esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  KB.won = (n) => (KB.lang === "en" ? "₩" + Number(n).toLocaleString("en-US") : Number(n).toLocaleString("ko-KR") + "원");
+  KB.won = (n) => (KB.lang !== "ko" ? "₩" + Number(n).toLocaleString("en-US") : Number(n).toLocaleString("ko-KR") + "원");
   KB.$ = (s, r) => (r || document).querySelector(s);
   KB.$$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
