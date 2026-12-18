@@ -326,12 +326,11 @@
   const TOKS = TOK.map((r) => r.split("|")).sort((a, b) => b[0].length - a[0].length);
 
   /* ---------- 4. 숫자가 들어간 문장 ---------- */
-  const won = (n) => "₩" + n;
   const PAT = [
     /* 장바구니·주문 줄: 상품명 (옵션) × 수량 */
     [/^(.+) × (\d+)$/, (m) => { const a = tr(m[1]); if (!/[가-힣]/.test(a)) return a + " × " + m[2]; const o = m[1].match(/^(.*) \(([^()]+)\)$/); return o ? tr(o[1]) + " (" + tr(o[2]) + ") × " + m[2] : a + " × " + m[2]; }],
-    [/^₩?(\d[\d,]*)원? 주문하기$/, (m) => "Place order · " + won(m[1])],
-    [/^₩?(\d[\d,]*)원? 모의 결제하기$/, (m) => "Pay " + won(m[1]) + " (simulated)"],
+    [/^(\S+?)원? 주문하기$/, (m) => "Place order · " + m[1]],
+    [/^(\S+?)원? 모의 결제하기$/, (m) => "Pay " + m[1] + " (simulated)"],
     [/^([\d.]+) · (.+) 인기지수 (\d+)$/, (m) => m[1] + " · " + tr(m[2]) + " popularity " + m[3]],
     [/^([\d.]+) · 리뷰 ([\d,]+)개 \(샘플\)$/, (m) => m[1] + " · " + m[2] + " reviews (sample)"],
     [/^([\d,]+)개 리뷰$/, (m) => m[1] + " reviews"],

@@ -38,3 +38,7 @@ python -m http.server 8080
   1. Supabase에서 새 프로젝트를 만들고 `SQL Editor`에 `supabase/schema.sql` 내용을 붙여 넣어 실행해요 (테이블 + 읽기 전용 정책 + 상품 231개).
   2. `Project Settings > API`의 **Project URL**과 **anon public** 키를 `js/config.js`에 넣고 푸시해요.
   3. ⚠️ `service_role` 키는 절대 넣지 마세요. anon 키는 공개돼도 되도록 RLS(읽기 전용 정책)로 보호돼요.
+
+## 언어별 통화
+
+언어를 바꾸면 가격도 그 나라 통화로 보여요: 한국어 원(₩) · English 달러($) · 日本語 엔(¥) · 中文 위안(¥). 가격은 원화로 저장하고 화면에서만 고정 참고 환율로 환산해요(가상 금액, 결제는 모의). 환율은 `js/core.js`의 `KB.CUR`에서 바꿀 수 있어요.

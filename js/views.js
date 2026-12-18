@@ -337,7 +337,7 @@
         <div class="box">${items}</div>
         <div class="box"><div class="flabel" style="padding:0">${rest ? `<b style="color:var(--primary-d)">${won(rest)}</b> 더 담으면 무료배송!` : "🎉 무료배송 혜택 적용 중이에요"}</div><div class="ship-bar"><i style="width:${Math.min(100, (t.sub / KB.FREE_SHIP) * 100)}%"></i></div>
           <div class="sum-row"><span>상품 금액</span><span>${won(t.sub)}</span></div><div class="sum-row"><span>배송비</span><span>${t.ship ? won(t.ship) : "무료"}</span></div><div class="sum-row total"><span>결제 예정 금액</span><span>${won(t.total)}</span></div></div>
-        <div class="pad" style="margin-top:14px;display:grid;gap:8px"><a class="btn block" href="#/checkout">${won(t.total)} 주문하기</a><a class="btn line block" href="#/shop">쇼핑 계속하기</a></div>${footer()}</div>`,
+        <div class="pad" style="margin-top:14px;display:grid;gap:8px">${KB.curNote()}<a class="btn block" href="#/checkout">${won(t.total)} 주문하기</a><a class="btn line block" href="#/shop">쇼핑 계속하기</a></div>${footer()}</div>`,
     };
   }
   function checkout() {
@@ -360,7 +360,7 @@
             <div class="sum-row"><span>배송비</span><span>${t.ship ? won(t.ship) : "무료"}</span></div><div class="sum-row total"><span>최종 결제 금액</span><span>${won(t.total)}</span></div></div>
           <div class="pad"><label class="check"><input type="checkbox" name="agree" required> 이 사이트가 실제 결제가 이뤄지지 않는 프로토타입임을 확인했어요.</label>
             <p id="formErr" role="alert" style="color:var(--primary-d);font-size:13.5px;min-height:1.4em"></p>
-            <button class="btn block" type="submit">${won(t.total)} 모의 결제하기</button></div>
+            ${KB.curNote()}<button class="btn block" type="submit">${won(t.total)} 모의 결제하기</button></div>
         </form>${footer()}</div>`,
     };
   }

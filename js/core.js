@@ -4,7 +4,32 @@
 
   KB.esc = (s) =>
     String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  KB.won = (n) => (KB.lang !== "ko" ? "₩" + Number(n).toLocaleString("en-US") : Number(n).toLocaleString("ko-KR") + "원");
+  /* 언어별 통화. 모든 가격은 원화(KRW)로 저장하고, 화면에 보일 때만 고정 참고 환율로 환산해요(가상 금액).
+     rate = 1단위(1달러·1엔·1위안)가 몇 원인지. */
+  KB.CUR = {
+    ko: { code: "KRW", rate: 1, dec: 0 },
+    en: { code: "USD", rate: 1400, dec: 2, sym: "$" },
+    ja: { code: "JPY", rate: 9, dec: 0, sym: "¥" },
+    zh: { code: "CNY", rate: 195, dec: 2, sym: "¥" },
+  };
+  KB.won = (n) => {
+    n = Number(n) || 0;
+    const c = KB.CUR[KB.lang];
+    if (!c || KB.lang === "ko") return n.toLocaleString("ko-KR") + "원";
+    return c.sym + (n / c.rate).toLocaleString("en-US", { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec });
+  };
+  /* 한국어가 아닐 때 장바구니·결제 화면에 붙는 환율 안내 (이미 그 언어라서 번역기를 거치지 않아요) */
+  KB.curNote = () => {
+    const c = KB.CUR[KB.lang];
+    if (!c || KB.lang === "ko") return "";
+    const r = c.rate.toLocaleString("en-US");
+    const t = {
+      en: "Prices are converted from KRW at a fixed reference rate (US$1 ≈ ₩" + r + "). Simulated amounts only.",
+      ja: "価格はウォンを固定の参考レート（1円 ≈ ₩" + r + "）で換算した模擬金額です。",
+      zh: "价格按固定参考汇率（1元 ≈ ₩" + r + "）由韩元换算，仅为模拟金额。",
+    }[KB.lang];
+    return '<p class="curnote" style="margin:8px 0 0;font-size:11.5px;color:var(--mute)" data-noi18n>' + t + "</p>";
+  };
   KB.$ = (s, r) => (r || document).querySelector(s);
   KB.$$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
