@@ -64,6 +64,7 @@
       ["🌸", "향수", "#/shop?cat=frag"], ["💊", "이너뷰티", "#/shop?cat=inner"], ["✨", "주름 케어", "#/shop?concern=wrinkle"], ["🔌", "헤어 디바이스", "#/shop?cat=hair&sub=hdevice"],
       ["🏆", "랭킹", "#/ranking"], ["📖", "매거진", "#/magazine"], ["🗓️", "내 루틴", "#/routine"], ["💨", "땀냄새", "#/shop?concern=odor"],
       ["🪒", "제모·면도", "#/shop?cat=rem"], ["🎨", "셀프 염색", "#/shop?cat=hair&sub=dye"], ["🖌️", "네일 아트", "#/shop?cat=nail&sub=nailart"], ["👁️", "눈썹 정리", "#/shop?q=눈썹"],
+      ["🥗", "헬시푸드", "#/shop?cat=food"], ["💪", "단백질 간식", "#/shop?cat=food&sub=protbar"], ["🥤", "프로틴·음료", "#/shop?cat=food&sub=shake"], ["🍫", "저당 간식", "#/shop?cat=food&sub=lowsugar"],
     ].map((q) => `<a href="${q[2]}"><i>${q[0]}</i>${q[1]}</a>`).join("");
     const themes = [
       ["땀냄새·체취", "데오드란트·바디워시·풋케어", "#/shop?concern=odor", "drop", 190],
@@ -75,6 +76,7 @@
       ["네일·페디큐어", "매니큐어·젤·아트·케어·도구", "#/shop?cat=nail", "nail", 335],
       ["헤어 디바이스", "드라이어·고데기·열 보호", "#/shop?cat=hair&sub=hdevice", "dryer", 270],
       ["향수·프래그런스", "향수·미스트·캔들·룸 스프레이", "#/shop?cat=frag", "perfume", 320],
+      ["헬시푸드", "단백질바·저당 간식·프로틴·건강 음료 (가상 샘플)", "#/shop?cat=food", "pill", 130],
       ["이너뷰티·건강", "콜라겐·비타민·유산균 (가상 샘플)", "#/shop?cat=inner", "pill", 45],
     ].map((t) => `<a class="acard" href="${t[2]}"><div class="cover tilebox">${KB.tileSvg(t[3], t[4])}</div><div class="tx"><h3>${t[0]}</h3><p>${t[1]}</p></div></a>`).join("");
 
@@ -209,6 +211,7 @@
       html: `<div class="page">
         <div class="title-row"><h1>${title}</h1></div>
         <div class="chips" aria-label="카테고리">${catChips}</div>
+        ${q.cat === "food" ? '<div class="notice">헬시푸드 상품은 가상 샘플이에요. 영양 정보·효능은 실제와 다르며, 알레르기 성분은 실제 제품 라벨을 꼭 확인하세요.</div>' : ""}
         ${q.cat === "inner" ? '<div class="notice">이너뷰티 상품은 가상 샘플이며 건강기능식품이 아니에요. 실제 섭취 전에는 전문가와 상담하세요.</div>' : ""}
         ${subChips ? `<div class="chips" aria-label="소분류">${subChips}</div>` : ""}
         ${KB.hasProfile() ? `<a class="me-toggle ${meOn ? "on" : ""}" href="${KB.href("/shop", Object.assign({}, q, { me: meOn ? "" : "1" }))}">✨ 내게 맞는 상품만 보기 <span style="margin-left:auto">${meOn ? "ON" : "OFF"}</span></a>` : `<a class="me-toggle" href="#/diagnose">✨ 진단하면 '내게 맞는 상품만' 볼 수 있어요 <span style="margin-left:auto">›</span></a>`}
@@ -246,6 +249,7 @@
       title: "랭킹", nav: "ranking",
       html: `<div class="page"><div class="title-row"><h1>🏆 나라별 랭킹</h1><p>같은 상품도 나라마다 순위가 달라요 (가상 데이터)</p></div>
         <div class="chips" aria-label="국가">${cc}</div><div class="chips" aria-label="카테고리">${cats}</div>
+        ${c === "oc" ? '<p class="rank-hint">오세아니아는 호주·뉴질랜드 기준의 가상 인기지수예요.</p>' : ""}
         <div class="rank-list" style="margin-top:8px">${rows}</div>${footer()}</div>`,
     };
   }
@@ -298,10 +302,11 @@
             <div class="buy-bar"><button class="heart-btn ${on ? "on" : ""}" data-act="wish" data-id="${p.id}" aria-label="찜하기" aria-pressed="${on}">${heartSvg}</button><button class="btn line" data-act="cart" data-id="${p.id}">장바구니</button><button class="btn" data-act="buy" data-id="${p.id}">바로 구매</button></div>
           </div>
         </div>
+        ${p.cat === "food" ? '<div class="notice">이 상품은 가상 샘플이에요. 영양 정보와 효능은 실제와 다르고 건강기능식품이 아니에요. 알레르기·질환이 있다면 실제 제품 라벨과 전문가의 안내를 확인하세요.</div>' : ""}
         ${p.cat === "inner" ? '<div class="notice">이 상품은 가상 샘플이며 건강기능식품이 아니에요. 효능을 보증하지 않고, 실제 섭취 전에는 전문가와 상담해야 해요.</div>' : ""}
-        <div class="box"><h3>${p.cat === "inner" ? "섭취 시 유의사항" : "사용 방법"}</h3><p>${e(KB.USAGE[p.sub])}</p></div>
+        <div class="box"><h3>${p.cat === "inner" ? "섭취 시 유의사항" : p.cat === "food" ? "섭취 방법·유의사항" : "사용 방법"}</h3><p>${e(KB.USAGE[p.sub])}</p></div>
         ${safetyBox(p)}
-        <div class="box"><h3>주요 성분</h3>${ing}</div>
+        ${p.cat === "food" ? "" : `<div class="box"><h3>주요 성분</h3>${ing}</div>`}
         <div class="box"><h3>리뷰 (샘플)</h3><div class="rating-big"><div class="num">${p.rating.toFixed(1)}</div><div><div class="stars">★★★★★</div><div style="font-size:12.5px;color:var(--mute)">${p.reviews.toLocaleString()}개 리뷰</div></div></div>${rv}</div>
         <section class="sec">${secHead("함께 보면 좋은 상품")}${hrow(rel)}</section>
         ${footer()}</div>`,

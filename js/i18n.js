@@ -311,7 +311,7 @@
     "봄 웜|Spring Warm", "여름 쿨|Summer Cool", "가을 웜|Autumn Warm", "겨울 쿨|Winter Cool",
     "복합성|Combination", "민감성|Sensitive", "건성|Dry", "지성|Oily", "중성|Normal", "비듬성|Flaky", "모발 약화|Thinning hair", "피부|skin", "두피|scalp",
     "트러블|Breakouts", "칙칙함|Dullness", "탄력·주름|Firmness & wrinkles", "홍조·민감|Redness & sensitivity", "건조·속당김|Dryness", "자외선|UV", "체취·땀냄새|Body odor & sweat", "각질·거침|Rough & flaky",
-    "한국|Korea", "일본|Japan", "미국|USA", "중국|China", "유럽|Europe", "캐나다|Canada", "멕시코|Mexico", "동남아|Southeast Asia", "프랑스|France",
+    "한국|Korea", "일본|Japan", "미국|USA", "중국|China", "유럽|Europe", "캐나다|Canada", "멕시코|Mexico", "오세아니아|Oceania", "동남아|Southeast Asia", "프랑스|France",
     "기본 용량|Standard size", "대용량 (약 1.6배)|Large size (about 1.6×)",
     "신용/체크카드|Credit/debit card", "간편결제|Easy pay", "무통장입금|Bank transfer",
     "고민|concern", "인기지수|popularity", "털·제모|Hair & shaving", "스무스랩|Smooth Lab", "컬러온|Color On",

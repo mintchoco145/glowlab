@@ -5,7 +5,7 @@
   KB.BANNERS = [
     { bg: "linear-gradient(135deg,#ff7a98,#e23c63)", t: "나를 먼저 알면<br>뷰티가 쉬워져요", p: "퍼스널컬러·피부·두피 진단 3분. 결과에 맞춰 모든 화면이 바뀌어요.", cta: "무료 진단 시작", href: "#/diagnose" },
     { bg: "linear-gradient(135deg,#34c5ad,#1f8f9e)", t: "겨울 속건조,<br>수분 아이템 모음", p: "건성 피부를 위한 보습 크림·토너·마스크를 한눈에.", cta: "건성 피부템 보기", href: "#/shop?cat=skin&skin=dry" },
-    { bg: "linear-gradient(135deg,#8f7bff,#5b4bd6)", t: "나라별 인기템,<br>글로벌 랭킹", p: "한국·일본·미국·중국·유럽·캐나다·멕시코·동남아, 나라마다 사랑받는 아이템이 달라요.", cta: "랭킹 보러가기", href: "#/ranking" },
+    { bg: "linear-gradient(135deg,#8f7bff,#5b4bd6)", t: "나라별 인기템,<br>글로벌 랭킹", p: "한국·일본·미국·중국·유럽·캐나다·멕시코·오세아니아·동남아, 나라마다 사랑받는 아이템이 달라요.", cta: "랭킹 보러가기", href: "#/ranking" },
   ];
 
   KB.TRENDS = [

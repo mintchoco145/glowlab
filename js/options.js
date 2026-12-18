@@ -32,6 +32,8 @@
     else if (p.sub === "diffuser") sw("scent", "향", SCENTS);
     else if (p.sub === "perfume" && p.id !== 102) ch("vol", "용량", [["30ml", 0], ["50ml", r500(p.price * 0.55)]]);
     else if (p.sub === "mask") ch("pack", "구성", [["10매", 0], ["20매", r100(p.price * 0.9)]]);
+    else if (p.sub === "shake" && /파우더/.test(p.name)) ch("flavor", "맛", [["초코", 0], ["바닐라", 0], ["딸기", 0]]);
+    else if (p.cat === "food") ch("pack", "구성", [["낱개", 0], ["10개 묶음", r100(p.price * 9)]]);
     else if (p.cat === "inner") ch("period", "구성", [["1개월분", 0], ["2개월분", r500(p.price * 0.9)]]);
     else if (VOLUME.indexOf(p.sub) >= 0) ch("vol", "용량", [["기본 용량", 0], ["대용량 (약 1.6배)", r500(p.price * 0.6)]]);
     return g;
