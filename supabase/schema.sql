@@ -13,6 +13,8 @@ create table if not exists public.products (
 
 -- 누구나 읽을 수 있고, 쓰기는 대시보드(관리자)에서만 가능하게 막아요.
 alter table public.products enable row level security;
+-- 조회(SELECT) 권한만 공개 역할에 줘요. 쓰기 권한은 주지 않아요.
+grant select on public.products to anon, authenticated;
 drop policy if exists "products are public readable" on public.products;
 create policy "products are public readable" on public.products for select to anon, authenticated using (true);
 
