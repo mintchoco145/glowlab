@@ -314,7 +314,7 @@
     "한국|Korea", "일본|Japan", "미국|USA", "중국|China", "유럽|Europe", "캐나다|Canada", "멕시코|Mexico", "동남아|Southeast Asia", "프랑스|France",
     "기본 용량|Standard size", "대용량 (약 1.6배)|Large size (about 1.6×)",
     "신용/체크카드|Credit/debit card", "간편결제|Easy pay", "무통장입금|Bank transfer",
-    "고민|concern", "인기지수|popularity",
+    "고민|concern", "인기지수|popularity", "털·제모|Hair & shaving", "스무스랩|Smooth Lab", "컬러온|Color On",
   ];
   [].concat(PN, BR, ING, CAT, SUB).forEach((r) => TOK.push(r));
 
@@ -328,6 +328,8 @@
   /* ---------- 4. 숫자가 들어간 문장 ---------- */
   const won = (n) => "₩" + n;
   const PAT = [
+    /* 장바구니·주문 줄: 상품명 (옵션) × 수량 */
+    [/^(.+) × (\d+)$/, (m) => { const a = tr(m[1]); if (!/[가-힣]/.test(a)) return a + " × " + m[2]; const o = m[1].match(/^(.*) \(([^()]+)\)$/); return o ? tr(o[1]) + " (" + tr(o[2]) + ") × " + m[2] : a + " × " + m[2]; }],
     [/^₩?(\d[\d,]*)원? 주문하기$/, (m) => "Place order · " + won(m[1])],
     [/^₩?(\d[\d,]*)원? 모의 결제하기$/, (m) => "Pay " + won(m[1]) + " (simulated)"],
     [/^([\d.]+) · (.+) 인기지수 (\d+)$/, (m) => m[1] + " · " + tr(m[2]) + " popularity " + m[3]],
@@ -369,6 +371,8 @@
   const norm = (s) => s.replace(/\s+/g, " ").trim();
   /* 2단계 사전(js/i18n-*.js)은 먼저 읽어 두었다가 여기서 합쳐요. 이미 있는 말은 덮어쓰지 않아요. */
   (KB.I18N_EXTRA || []).forEach((d) => Object.keys(d).forEach((k) => { const nk = norm(k); if (!(nk in MAP)) MAP[nk] = d[k]; }));
+  /* 사전으로만 만든 상품(PN 목록에 없는 새 상품)도 영어 이름으로 검색되게 해요. */
+  KB.products.forEach((p) => { if (!KB.EN_NAME[p.id]) KB.EN_NAME[p.id] = MAP[norm(p.name)] || ""; });
   function tr(text) {
     if (!text || !/[가-힣]/.test(text)) return text;
     const lead = text.match(/^\s*/)[0], tail = text.match(/\s*$/)[0];

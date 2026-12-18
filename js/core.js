@@ -112,6 +112,7 @@
     polish: "polish", gelsticker: "mask", nailcare: "stick", remover: "bottle", nailtool: "tool", pedi: "polish",
     carodor: "spray", caraircare: "device", carclean: "spray", hdevice: "dryer", heatcare: "spray",
     perfume: "perfume", bodymist: "spray", solid: "stick", homefrag: "spray", diffuser: "diffuser", carfrag: "pouch",
+    razor: "tool", sfoam: "spray", depil: "tube", trimmer: "device", rcare: "tube", dye: "tube", bleach: "jar", dyecare: "pump", dyetool: "tool", gelpolish: "polish", nailart: "jar",
     collagen: "pouch", vitamin: "pillbottle", probiotic: "pillbottle", hairnail: "pillbottle", relax: "pillbottle",
   };
   KB.art = (p) => {

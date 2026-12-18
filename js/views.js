@@ -63,13 +63,16 @@
       ["💅", "네일", "#/shop?cat=nail"], ["🧔", "남성", "#/shop?cat=men"], ["🚗", "차량·생활", "#/shop?cat=car"], ["☀️", "선케어", "#/shop?cat=skin&sub=sun"],
       ["🌸", "향수", "#/shop?cat=frag"], ["💊", "이너뷰티", "#/shop?cat=inner"], ["✨", "주름 케어", "#/shop?concern=wrinkle"], ["🔌", "헤어 디바이스", "#/shop?cat=hair&sub=hdevice"],
       ["🏆", "랭킹", "#/ranking"], ["📖", "매거진", "#/magazine"], ["🗓️", "내 루틴", "#/routine"], ["💨", "땀냄새", "#/shop?concern=odor"],
+      ["🪒", "제모·면도", "#/shop?cat=rem"], ["🎨", "셀프 염색", "#/shop?cat=hair&sub=dye"], ["🖌️", "네일 아트", "#/shop?cat=nail&sub=nailart"], ["👁️", "눈썹 정리", "#/shop?q=눈썹"],
     ].map((q) => `<a href="${q[2]}"><i>${q[0]}</i>${q[1]}</a>`).join("");
     const themes = [
       ["땀냄새·체취", "데오드란트·바디워시·풋케어", "#/shop?concern=odor", "drop", 190],
       ["겨울 손발·바디 각질", "우레아·각질 케어·보습", "#/shop?concern=peel", "snow", 210],
       ["목·얼굴 주름", "넥 크림·아이크림·세럼", "#/shop?concern=wrinkle", "star", 285],
       ["차 안 냄새·습기", "방향제로 부족할 때", "#/shop?cat=car", "car", 205],
-      ["네일·페디큐어", "매니큐어·젤·케어·도구", "#/shop?cat=nail", "nail", 335],
+      ["제모·면도", "면도기·제모 크림·트리머·진정 케어", "#/shop?cat=rem", "razor", 195],
+      ["셀프 염색·새치 커버", "염색약·탈색·컬러 케어·도구", "#/shop?cat=hair&sub=dye", "palette", 300],
+      ["네일·페디큐어", "매니큐어·젤·아트·케어·도구", "#/shop?cat=nail", "nail", 335],
       ["헤어 디바이스", "드라이어·고데기·열 보호", "#/shop?cat=hair&sub=hdevice", "dryer", 270],
       ["향수·프래그런스", "향수·미스트·캔들·룸 스프레이", "#/shop?cat=frag", "perfume", 320],
       ["이너뷰티·건강", "콜라겐·비타민·유산균 (가상 샘플)", "#/shop?cat=inner", "pill", 45],
@@ -195,7 +198,7 @@
     const toneChips = Object.keys(KB.SEASON).map((k) => chip(KB.SEASON[k], "tone", k)).join("");
     const scalpChips = Object.keys(KB.SCALP).map((k) => chip(KB.SCALP[k], "scalp", k)).join("");
     const priceChips = [["1", "1.5만원 미만"], ["2", "1.5~2.5만원"], ["3", "2.5만원 이상"]].map(([v, l]) => chip(l, "price", v)).join("");
-    const concernChips = ["odor", "peel", "wrinkle", "acne", "dull", "redness", "dry", "sun"].map((k) => chip(KB.CONCERN[k], "concern", k)).join("");
+    const concernChips = ["odor", "peel", "wrinkle", "hair", "acne", "dull", "redness", "dry", "sun"].map((k) => chip(KB.CONCERN[k], "concern", k)).join("");
     const active = ["skin", "tone", "scalp", "price", "concern", "brand", "q", "me"].filter((k) => q[k]);
     const labels = { skin: (v) => KB.SKIN[v] + " 피부", tone: (v) => KB.SEASON[v], scalp: (v) => KB.SCALP[v] + " 두피", price: (v) => ({ 1: "1.5만원 미만", 2: "1.5~2.5만원", 3: "2.5만원 이상" }[v]), brand: (v) => (KB.BRANDS.find((b) => b.id === v) || {}).name, q: (v) => "'" + v + "'", me: () => "내게 맞는 상품만", concern: (v) => (KB.CONCERN[v] || v) + " 고민" };
     const activeChips = active.map((k) => `<a class="chip pk x" href="${KB.href("/shop", Object.assign({}, q, { [k]: "" }))}" aria-label="${e(labels[k](q[k]))} 필터 해제">${e(labels[k](q[k]))} ✕</a>`).join("");
