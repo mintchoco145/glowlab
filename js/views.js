@@ -300,6 +300,7 @@
         </div>
         ${p.cat === "inner" ? '<div class="notice">이 상품은 가상 샘플이며 건강기능식품이 아니에요. 효능을 보증하지 않고, 실제 섭취 전에는 전문가와 상담해야 해요.</div>' : ""}
         <div class="box"><h3>${p.cat === "inner" ? "섭취 시 유의사항" : "사용 방법"}</h3><p>${e(KB.USAGE[p.sub])}</p></div>
+        ${safetyBox(p)}
         <div class="box"><h3>주요 성분</h3>${ing}</div>
         <div class="box"><h3>리뷰 (샘플)</h3><div class="rating-big"><div class="num">${p.rating.toFixed(1)}</div><div><div class="stars">★★★★★</div><div style="font-size:12.5px;color:var(--mute)">${p.reviews.toLocaleString()}개 리뷰</div></div></div>${rv}</div>
         <section class="sec">${secHead("함께 보면 좋은 상품")}${hrow(rel)}</section>
@@ -406,6 +407,15 @@
       <div class="q-nav"><button class="btn line sm" data-act="prev">‹ 이전</button><button class="btn" style="flex:1" data-act="finish">결과 보기</button></div></div></div>` };
   }
 
+  /* 염색·탈색 상품: 주의사항·부작용·내 두피 맞춤 경고 */
+  function safetyBox(p) {
+    const S = KB.SAFETY && KB.SAFETY[p.sub];
+    if (!S) return "";
+    const sc = KB.S.profile.scalp;
+    const mine = sc ? `<p class="safe-me"><b>💆 내 두피(${KB.SCALP[sc.type]}) 맞춤 주의</b><br>${e(KB.SAFETY.scalp[sc.type])}</p>` : `<p class="safe-me"><a href="#/diagnose/scalp">두피 진단을 하면 내 두피에 맞는 주의사항을 보여드려요 ›</a></p>`;
+    return `<div class="box safety"><h3>⚠️ 사용 전 주의사항·부작용</h3><ul class="steps">${S.warn.map((w) => `<li>${e(w)}</li>`).join("")}</ul><p class="safe-eff">${e(S.effects)}</p>${mine}<p class="safe-resp">${e(KB.SAFETY.resp)}</p></div>`;
+  }
+
   function resultView(kind) {
     const pr = KB.S.profile[kind];
     if (!pr) return diagHub();
@@ -421,6 +431,9 @@
         <div class="two"><div class="box"><h3>잘 어울리는 컬러</h3><div class="swatches">${R.best.map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join("")}</div><h3 style="margin-top:16px">피하면 좋은 컬러</h3><div class="swatches">${R.avoid.map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join("")}</div></div>
         <div class="box"><h3>추천 화장법</h3><div class="guide">${Object.keys(R.guide).map((k) => `<div class="g"><b>${k}</b><span>${R.guide[k]}</span></div>`).join("")}</div><div class="swatches" style="margin-top:12px">${R.lips.map((c) => `<span class="swatch sm" style="background:${c}"></span>`).join("")}<span style="font-size:12.5px;color:var(--mute);align-self:center">추천 립 컬러</span></div></div></div>
         <div class="box"><h3>한 줄 팁</h3><ul class="steps">${R.tips.map((t) => `<li>${t}</li>`).join("")}</ul></div>
+        <div class="two"><div class="box"><h3>👗 잘 어울리는 옷 컬러</h3><div class="swatches">${R.wear.best.map((c) => `<span class="wsw"><i class="swatch" style="background:${c[1]}"></i>${c[0]}</span>`).join("")}</div><h3 style="margin-top:16px">피하면 좋은 옷 컬러</h3><div class="swatches">${R.wear.avoid.map((c) => `<span class="wsw"><i class="swatch" style="background:${c[1]}"></i>${c[0]}</span>`).join("")}</div></div>
+        <div class="box"><h3>코디 가이드</h3><div class="guide">${Object.keys(R.wear.outfit).map((k) => `<div class="g"><b>${k}</b><span>${R.wear.outfit[k]}</span></div>`).join("")}</div><p style="margin-top:10px;font-size:13px;color:var(--mute)">${R.wear.pattern}</p></div></div>
+        <div class="box"><h3>💇 어울리는 헤어 컬러</h3><p style="font-size:14px">${R.wear.hair}</p><a class="btn line" style="margin-top:10px" href="${KB.href("/shop", { cat: "hair", sub: "dye", tone: pr.season })}">내 톤 염색약 보기 ›</a><p style="margin-top:8px;font-size:12px;color:var(--mute)">염색·탈색은 패치 테스트와 두피 상태 확인 후 사용하세요.</p></div>
         <section class="sec">${secHead("내 컬러 추천 상품", "", KB.href("/shop", { cat: "makeup", tone: pr.season }), "전체보기")}${hrow(recs)}</section>${tail}</div>` };
     }
     if (kind === "skin") {
